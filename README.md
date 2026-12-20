@@ -2,6 +2,14 @@
 
 Proyecto reproducible en Python para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación T2 aguda pero no elimina la memoria patogénica (`T_RM`), identificar dianas persistentes (**`FABP5`**) en biopsias de piel y células individuales de asma humana, y priorizar inhibidores mediante cribado virtual 3D (*drug repurposing* FDA + diseño *de novo*).
 
+## Demo 3D en `FABP5 (5UR9)`
+Rotación 3D de las poses de **AutoDock Vina 1.2.7** para nuestro híbrido líder **`HYB_458`** (`-8,735 kcal/mol`), **`Mometasone Furoate`** (`-8,898 kcal/mol`, FDA #1) y **`HYB_252`** (`-8,368 kcal/mol`, anclaje polar en **`ARG129`**):
+
+![FABP5 3D Demo](docs/media/fabp5_3d_demo.gif)
+
+### Comparativa estática 2×2 (Corticoides, Híbridos *de novo* y Control)
+![FABP5 3D Showcase](docs/media/fabp5_3d_showcase.png)
+
 ## Documentación principal
 * **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para pacientes, clínicos y cualquier lector sin perfil técnico.
 * **[Documentación Técnica](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (datasets, estadística, *docking* Vina 1.2.7, diseño de 500 híbridos, limitaciones y próximos pasos).
