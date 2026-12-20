@@ -1,0 +1,104 @@
+# Documentación Técnica — Proyecto `AsmaHumana`
+
+**Título:** *Identificación multi-ómica de mecanismos residuales al bloqueo `IL-4Rα` (dupilumab), cribado virtual FDA y diseño combinatorio de novo sobre `FABP5 (5UR9)`*  
+**Fecha:** 20 de diciembre de 2026  
+**Propósito:** Referencia técnica completa para investigadores en bioinformática, inmunología T2 y química médica que deseen auditar, reproducir o ampliar el *pipeline* hacia validación experimental.
+
+---
+
+## 1. Arquitectura del Repositorio y Entorno Computacional
+
+### 1.1 Entorno Python y binarios
+* **Intérprete:** Python `3.13.15` (`AsmaHumana/.venv`)
+* **Dependencias principales:**
+  * Bioinformática / Estadística: `GEOparse`, `pandas`, `numpy`, `scipy`, `statsmodels`, `anndata`, `scanpy` (para `.h5ad`), `matplotlib`, `seaborn`
+  * Quimioinformática / 3D: `rdkit`, `meeko`, `gemmi`, `py3Dmol`
+  * Motor de *docking*: **AutoDock Vina 1.2.7** (`bin/vina.exe`)
+* **Verificación unitaria:** `python -m unittest discover -s tests -t . -v` (`6/6` tests OK en [test_fase1.py](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/tests/test_fase1.py) y [test_fase2.py](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/tests/test_fase2.py)).
+
+### 1.2 Mapa de módulos y notebooks
+| Fase | Script principal (`src/`) | Notebook (`notebooks/`) | Entradas principales | Salidas clave (`results/`) |
+| :--- | :--- | :--- | :--- | :--- |
+| **1. Diferencial Dupilumab** | `fase1_bioinformatica.py` | `01`, `02` | `GSE157194` (166 muestras) | `fase1_dianas_clave.csv`, `fase1_diferencial_dupilumab.csv` |
+| **1.5 Cicatriz Molecular** | `fase1_5_cicatriz_molecular.py` | `03` | `GSE157194` | `fase1_5_cicatriz_residual.csv` (178 genes) |
+| **1.6 Asma *Single-Cell* (T)** | `fase1_6_validacion_asma_sc.py` | `07` | `GSE193816_t_cell_data.h5ad` | `fase1_6_asma_por_subtipo.csv`, `fase1_6_asma_AA_vs_AC_Ag.csv` |
+| **1.7 Asma *Single-Cell* (Epitelio)** | `fase1_7_validacion_epitelio_asma.py` | `08` | `GSE193816_AEC_data.h5ad` | `fase1_7_aec_por_subtipo.csv`, `fase1_7_aec_AA_vs_AC_Ag.csv` |
+| **2–3. ADMET + Vina inicial** | `fase2_cribado_virtual.py`, `fase2_5_docking_3d.py`, `fase3_vina_docking.py` | `04`, `05`, `06` | `3EYG`, `4Y5W`, `5UR9`, `4LKP` | `fase2_cribado_rdkit.csv`, `fase3_vina_FABP5_5UR9.csv`, `fase3_vina_STAT6_4Y5W.csv` |
+| **4. Cribado FDA + Corticoides** | `fase4_cribado_fda_escalado.py` | `09` | `chembl_fda_approved.csv` (1.242) | `fase4_vina_fda_FABP5_5UR9.csv`, `fase4_corticoides_FABP5_5UR9.csv` |
+| **5. Interacciones 3D** | `fase5_interacciones_3d_FABP5.py` | `10`, `11` (`py3Dmol`) | Poses `*_out.pdbqt` en `5UR9` | `fase5_interacciones_FABP5.csv`, `fase5_distancias_residuos_FABP5.csv` |
+| **6. Hibridación *de novo*** | `fase6_hibridacion_fabp5.py` | `12` (Colab `Gnina`) | 500 híbridos RDKit en `5UR9` | `fase6_hibridos_500_FABP5.csv`, `fase6_hibridos_top5_FABP5.csv` |
+
+---
+
+## 2. Evidencia Transcriptómica Humana (Fases 1 a 1.7)
+
+### 2.1 Cohorte longitudinal bajo Dupilumab (`GSE157194`)
+* **Diseño:** Biopsias de piel humana (*Bulk mRNA-Seq*, `166` muestras totales, `17.221` genes tras filtrado de baja expresión, normalización `log2(CPM + 1)`).
+* **Contrastes:** Piel lesional basal (`AL_m0`) vs. piel no lesional (`AN_m0`) vs. piel lesional tras 3 meses de dupilumab (`AL_dupilumab_m3`), mediante estadística pareada con corrección Benjamini-Hochberg (`FDR`).
+* **Resultados clave:**
+  * **Control positivo (`CCL17`, `ENSG00000102970`):** `3,45` (`AL_m0`) → `1,98` (`AL_m3`), `log2FC = -1,47`, indistinguible de `AN_m0` (`1,70`, `FDR vs AN_m0 = 0,558`).
+  * **Cicatriz molecular residual (`178` genes significativos no resueltos):**
+    * `FABP5` (`ENSG00000164687`): `7,67` (`AN_m0`) → `9,08` (`AL_m0`) → **`9,38` (`Dupilumab_m3`)**, `log2FC residual = +1,71`, **`FDR = 0,00013`**.
+    * `S100A8` (`ENSG00000143546`): `log2FC residual = +3,07` (`FDR = 0,0050`).
+    * `S100A9` (`ENSG00000163220`): `log2FC residual = +2,37` (`FDR = 0,0176`).
+    * `IGHG1` (`ENSG00000211896`) / `IGKC` (`ENSG00000211592`): `log2FC residual = +2,36` (`FDR = 0,0195`) y `+2,15` (`FDR = 0,0198`).
+    * `STAT6` (`7,97 → 7,88`), `GATA3` (`6,55 → 6,51`) y `BCL2` (`4,17 → 4,30`) permanecen prácticamente estables.
+* **Base biológica:** `FABP4/FABP5` son esenciales para la captación de ácidos grasos libres y supervivencia por $\beta$-oxidación mitocondrial de linfocitos `T_RM` residentes en piel y pulmón (*Pan et al., Nature 2017*).
+
+### 2.2 Validación *Single-Cell* en Asma Humana (`GSE193816`)
+* **Cohorte:** Mucosa respiratoria de asmáticos alérgicos (`AA`) frente a controles alérgicos sin asma (`AC`) en estado basal (`Bln`) y tras provocación alergénica (`Ag`).
+* **Compartimento T (`18.714` células × `23.561` genes):**
+  * En **`CD4 Th2 (GATA3+)`**, `FABP5` (`0,803`) co-expresa con `CD69` (`2,765`), `BCL2` (`1,579`), `GATA3` (`3,133`), `IL4R` (`1,675`), `IL13` (`2,617`) y `STAT6` (`0,660`).
+  * Globalmente (`AA` vs `AC` tras `Ag`), aumentan `IL4R` (`9,8 % → 34,0 %`, `FDR = 4,3e-97`), `BCL2` (`23,1 % → 48,5 %`, `FDR = 3,0e-68`), `GATA3` (`17,2 % → 29,8 %`, `FDR = 4,1e-23`) y `STAT6` (`10,1 % → 19,2 %`, `FDR = 1,1e-17`).
+* **Compartimento epitelial (`20.410` células × `26.605` genes):**
+  * `FABP5` se concentra en `Cycling basal` (`2,387`), `Club` (`2,260`), `Deuterosomal` (`2,205`) y `Goblet` (`2,084`), alcanzando **`51,8 %`** de células positivas en asma tras alérgeno (vs. `44,8 %` en `AC`).
+  * `S100A8/S100A9` se restringen principalmente a `Hillock` (`6,396` y `7,689`) y `Club` (`S100A9 = 2,534`).
+* **Dataset adicional descargado:** `data/asthma/GSE181710.txt` (metadatos de `27.771` células CD4+ en reposo y `27.583` estimuladas de lavado broncoalveolar en asma leve/grave) listo para descarga de matrices UMI y replicación.
+
+---
+
+## 3. Cribado Virtual 3D y *Drug Repurposing* (Fases 2 a 5)
+
+### 3.1 Selección de diana estructural
+* Estructuras PDB evaluadas (cadena A, `box_size = 22 × 22 × 22 Å` centrada en bolsillo nativo):
+  * **`STAT6` (`4Y5W.pdb`, dominio SH2 superficial):** mejor afinidad obtenida = **`-5,087 kcal/mol`** (baja *druggability* para moléculas pequeñas clásicas).
+  * **`FABP5` (`5UR9.pdb`, cavidad lipídica profunda):** control positivo `(S)-SBFI-26` = **`-8,077`** a **`-8,287 kcal/mol`**.
+  * **`JAK1` (`3EYG.pdb`):** usado para calibración del método (`O3A + ShapeTanimoto` de RDKit posicionó `Ruxolitinib`, `Upadacitinib` y `Abrocitinib` en el Top 3).
+
+### 3.2 Embudo FDA (`ChEMBL max_phase=4`, 1.242 compuestos) + Corticoides
+1. **Con filtro `QED >= 0,55` (Top 50 en Vina):**
+   * **`PAROXETINE` (`CHEMBL490`):** `-8,097 kcal/mol`, `QED = 0,934`, `71,4 %` de solapamiento con el bolsillo nativo, **contactos polares (`<= 3,5 Å`) con `ARG129`, `TYR131`, `ALA78`, `GLU75`**.
+   * **`PERICIAZINE` (`CHEMBL251940`):** `-8,093 kcal/mol`, `QED = 0,887`.
+   * **`TOFACITINIB` (`CHEMBL221959`):** `-7,450 kcal/mol` (`-7,202` en re-ejecución), `QED = 0,928`, contacto polar con `THR56` (`ARG129` a `3,6 Å`).
+2. **Evaluación dirigida de corticoides respiratorios/sistémicos (sin filtro `QED >= 0,55`):**
+   * **`MOMETASONE FUROATE` (`CHEMBL1161`):** **`-8,898 kcal/mol`** (`MW = 521,44`, `QED = 0,449`), `78,6 %` de solapamiento hidrofóbico (`19` residuos).
+   * **`DEXAMETHASONE` (`CHEMBL384467`):** `-8,534 kcal/mol` (`MW = 392,47`, `QED = 0,667`).
+   * **`FLUTICASONE PROPIONATE` (`CHEMBL1473`):** `-8,431 kcal/mol` (`MW = 500,58`, `QED = 0,576`).
+   * **`PREDNISONE`:** `-8,309 kcal/mol` | **`BUDESONIDE`:** `-8,095 kcal/mol` | **`PREDNISOLONE`:** `-8,087 kcal/mol`.
+
+---
+
+## 4. Diseño Combinatorio *de novo* (Fase 6: 500 Híbridos en `FABP5`)
+
+### 4.1 Metodología (`src/fase6_hibridacion_fabp5.py`)
+* **Ensamblaje:** `12` cabezas hidrofóbicas (`HYDRO_CAPS`) × `12` núcleos centrales (`CORES`) × `10` anclas polares (`POLAR_HEADS`) unidos mediante `RDKit Chem.molzip` y sanitización canónica.
+* **Filtros físico-químicos:** `250 <= MW <= 580`, `1,0 <= LogP <= 5,5`, `QED >= 0,40`, `RotBonds <= 9`. Se generaron **500 moléculas únicas** (`results/fase6_hibridos_500_FABP5.csv`).
+* **Cribado paralelo:** `AutoDock Vina 1.2.7` (`exhaustiveness=4`, `6` procesos en paralelo, `500/500 OK` en `1817,6 s`).
+* **Refinamiento Top 5:** Re-*docking* con `exhaustiveness=8` y cálculo de solapamiento de bolsillo (`<= 4,2 Å` respecto al ligando cristalográfico de `5UR9`) y contactos polares (`<= 3,5 Å`).
+
+### 4.2 Top 5 Híbridos Refinados (`results/fase6_hibridos_top5_FABP5.csv`)
+| ID | Diseño | SMILES | MW | `QED` | Vina (`ex=8`) | Solapamiento | Contactos polares (`<= 3,5 Å`) |
+| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| **`HYB_458`** | `CF3Ph+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(C(F)(F)F)cc3)cc12` | 372,31 | 0,511 | **`-8,735`** | **78,6 %** | Hidrofóbico |
+| **`HYB_160`** | `DiFPh+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(F)cc3F)cc12` | 340,29 | 0,534 | **`-8,570`** | 50,0 % | `SER58, THR62` |
+| **`HYB_453`** | `CF3Ph+Indole+AcylSulf` | `CS(=O)(=O)NC(=O)c1c[nH]c2ccc(-c3ccc(C(F)(F)F)cc3)cc12` | 382,36 | **0,727** | **`-8,484`** | **85,7 %** | Hidrofóbico |
+| **`HYB_252`** | `FPh+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(F)cc3)cc12` | 322,30 | 0,540 | **`-8,368`** | **71,4 %** | **`ARG129`**, `ASP79` |
+| **`HYB_348`** | `ClPh+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(Cl)cc3)cc12` | 338,76 | 0,534 | **`-8,349`** | **71,4 %** | `ASP79` |
+
+---
+
+## 5. Limitaciones y Siguientes Pasos para Validación Experimental
+1. **Naturaleza *in silico*:** Las energías de Vina no equivalen a $IC_{50}$ ni $K_d$ experimentales; requieren re-puntuación con redes neuronales 3D (`Gnina`, notebook `12_colab_gnina_rescore_FABP5.ipynb`) y/o dinámica molecular.
+2. **Selectividad `FABP5` vs `FABP4`:** Es imprescindible realizar *docking* cruzado frente a `FABP4` (tejido adiposo/macrófagos) antes de avanzar candidatos *de novo*.
+3. **ADMET y síntesis:** Evaluar solubilidad, estabilidad microsomal y accesibilidad sintética (*SA Score*) para los derivados `Indol-CONHTet` / `Indol-AcylSulf`.
+4. **Ensayo bioquímico mínimo viable:** Desplazamiento de sonda fluorescente (ANS o NBD-estearato) sobre `FABP5` humana recombinante para `Mometasona`, `Paroxetina`, `Tofacitinib` y `HYB_453`/`HYB_252`.

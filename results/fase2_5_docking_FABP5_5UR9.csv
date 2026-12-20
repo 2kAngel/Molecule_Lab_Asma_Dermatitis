@@ -1,0 +1,12 @@
+name,clase,mw,o3a_score,shape_sim_3d,steric_clashes
+"Leflunomida (FDA, inmunomodulador)",Inmunomodulador,270.21,0.51,0.426,0
+"Upadacitinib (FDA, JAK1)",Control positivo JAK1,329.33,0.53,0.403,0
+"Abrocitinib (FDA, JAK1)",Control positivo JAK1,323.42,0.58,0.372,2
+"Ruxolitinib (FDA, JAK1/2)",Inhibidor JAK,306.37,0.55,0.372,2
+"Ibuprofeno (FDA, AINE)",AINE / Ácido graso mimético,206.28,0.58,0.364,0
+"Rosiglitazona (FDA, PPARg)",Modulador lipídico,357.44,0.41,0.352,4
+AS1517499 (sonda STAT6),Inhibidor STAT6,367.49,0.31,0.343,0
+"Mometasona (FDA, corticoide)",Corticoide,521.44,0.46,0.308,6
+"Indometacina (FDA, AINE)",AINE / Bolsillo hidrofóbico,357.79,0.52,0.297,1
+"Fenofibrato (FDA, PPAR/lípidos)",Modulador lipídico,360.84,0.56,0.27,6
+Ciclosporina A (control negativo Lipinski),Péptido cíclico grande,1018.4,0.63,0.186,23

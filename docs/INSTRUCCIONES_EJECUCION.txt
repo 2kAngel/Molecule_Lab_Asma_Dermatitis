@@ -1,0 +1,7 @@
+EJECUTAR EN ESTA CONVERSACION
+Proyecto: AsmaHumana - Investigacion Computacional (Fase 1 Bioinformatica + Fase 2 Cribado Virtual)
+Entorno Python: e:\Users\legna\OPENCODE\Asma\AsmaHumana\.venv\Scripts\python.exe
+JupyterLab (localhost): http://localhost:8888/lab?token=fc9f875946d2a2c9423de7da954ad3cc625a4ea29495606c
+
+Nota: Toda la Fase 1 (analisis de GSE157194) corre 100% en local/offline sin necesidad de red.
+Para instalar librerias adicionales de Fase 2 (rdkit, biopython) o descargar estructuras PDB/ChEMBL, se requiere acceso a red.

@@ -1,0 +1,65 @@
+# Documento Funcional — Proyecto `AsmaHumana`
+
+**¿Por qué el asma y la dermatitis vuelven cuando dejas el tratamiento, y qué hemos encontrado?**  
+**Fecha:** 20 de diciembre de 2026  
+**Público:** Pacientes, médicos clínicos y cualquier persona que quiera entender el proyecto sin tecnicismos.
+
+---
+
+## 1. El problema explicado fácil: cortar el timbre no echa a los okupas
+
+Imagina tu piel y tus bronquios como un **edificio** en el que se han metido unos **okupas**: unas células de defensa con memoria que viven dentro del tejido llamadas **`T_RM`**.
+
+1. **Qué hacen los tratamientos modernos (como Dupilumab):**
+   * Funcionan como **desconectar el timbre de la puerta** (bloquean el receptor `IL-4Rα`).
+   * En ~2 semanas deja de sonar la alarma: se apaga la inflamación rápida (`CCL17`), respiras mucho mejor y la piel se limpia.
+2. **Por qué no curan de forma definitiva:**
+   * Aunque desconectes el timbre, **los okupas (`T_RM`) siguen viviendo dentro del edificio**.
+   * En cuanto dejas el tratamiento, vuelven a encender la inflamación.
+
+---
+
+## 2. La pista en datos reales de pacientes: encontramos su "nevera" (`FABP5`)
+
+En lugar de adivinar, analizamos datos públicos reales de pacientes humanos:
+* **Biopsias de piel** de personas tratadas 3 meses con dupilumab (`GSE157194`, 166 muestras).
+* **Casi 40.000 células individuales de pulmón** de personas con asma frente a personas sin asma (`GSE193816`).
+
+### ¿Qué vimos?
+* Dupilumab apaga la alarma rápida (`CCL17`), pero deja **178 genes** encendidos en el tejido ("cicatriz molecular").
+* Entre ellos destaca una proteína llamada **`FABP5`**, que también está muy activa en las células de memoria (`CD4 Th2`) y en las células que fabrican moco en el pulmón asmático (`Club` y `Goblet`).
+* **La metáfora de la nevera:** En la piel y los bronquios no sobra azúcar; las células `T_RM` sobreviven años porque **`FABP5` actúa como su camión de reparto de grasa**, recogiendo ácidos grasos del entorno para darles energía.
+
+---
+
+## 3. Buscando una llave para cerrar esa "nevera" (Simulador 3D)
+
+Si bloqueamos `FABP5`, podemos dejar sin gasolina a los okupas sin destruir el edificio. Probamos **tres estrategias** en nuestro simulador 3D (**AutoDock Vina**):
+
+### A. Fármacos que ya existen en farmacia (*Drug Repurposing*)
+Evaluamos más de **1.240 fármacos ya aprobados** y seguros en humanos:
+* **`Mometasona` (`-8,9 kcal/mol`):** El propio corticoide de inhaladores como *Atectura* y cremas como *Elocom*. Rellena el **78,6 %** del túnel de `FABP5` como un tapón de corcho, por delante de otros corticoides como *Fluticasona* (`-8,4`) o *Budesonida* (`-8,1`).
+* **`Paroxetina` (`-8,1 kcal/mol`):** Su forma 3D engancha justo en los dos "dientes" principales de la cerradura (`ARG129` y `TYR131`), imitando a la llave experimental de laboratorio (`(S)-SBFI-26`).
+* **`Tofacitinib` (`-7,2` a `-7,45 kcal/mol`):** Un antiinflamatorio ya usado en dermatitis que podría hacer un "2×1" (frenar inflamación JAK y estorbar en `FABP5`).
+
+### B. Diseñar una "llave maestra" híbrida (*de novo*)
+Vimos que `Mometasona` tapona muy bien el túnel pero no engancha en los dientes polares (`ARG129`/`TYR131`), mientras que `Paroxetina` sí engancha pero ocupa menos túnel.
+
+Así que generamos **500 moléculas híbridas** combinando las mejores piezas de cada una y las probamos todas en el simulador 3D:
+* El **Top 5 completo** convergió en la misma receta: un núcleo plano (**Indol**), una cola con flúor/cloro y una cabeza ácida.
+* Todas superaron a la llave experimental de laboratorio (`-8,35` a `-8,74 kcal/mol`) siendo moléculas mucho más pequeñas y ligeras que la Mometasona (`322–382` frente a `521` de masa).
+* Destacan **`HYB_453`** (ocupa el **85,7 %** del túnel con muy buenas propiedades químicas) y **`HYB_252`** (engancha directamente en el diente **`ARG129`**).
+
+---
+
+## 4. Qué significa esto en la práctica (y qué NO significa)
+
+* **Para un paciente hoy:** Esto **no** es una receta ni un tratamiento listo para tomar. Es una investigación computacional que ayuda a entender por qué vuelven los síntomas y por qué ciertos fármacos locales (como el furoato de mometasona) pueden funcionar mejor que otros.
+* **Para un médico o investigador:** Deja sobre la mesa una hipótesis sólida respaldada por datos humanos reales y 5 candidatos químicos concretos listos para probar en tubo de ensayo sobre `FABP5` recombinante.
+
+---
+
+## 5. Cómo explorar el proyecto de forma visual
+* **Panel interactivo completo:** [asmahumana_panel_1_2.html](file:///C:/Users/legna/.gemini/antigravity/brain/fc1222b1-5379-40d3-a234-506002171536/asmahumana_panel_1_2.html)
+* **Visor 3D en JupyterLab:** [11_visor_3D_FABP5_py3Dmol.ipynb](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/notebooks/11_visor_3D_FABP5_py3Dmol.ipynb)
+* **Resumen de contexto clínico:** [CONTEXTO.md](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/CONTEXTO.md)

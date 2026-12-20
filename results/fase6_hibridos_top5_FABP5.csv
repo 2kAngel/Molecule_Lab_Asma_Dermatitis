@@ -1,0 +1,6 @@
+hybrid_id,design,smiles,mw,logp,qed,vina_ex8_kcal_mol,pocket_overlap_pct,polar_contacts,hits_ARG129_TYR131
+HYB_458,CF3Ph+Indole+CONHTet,O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(C(F)(F)F)cc3)cc12,372.31,3.62,0.511,-8.735,78.6,Ninguno,False
+HYB_160,DiFPh+Indole+CONHTet,O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(F)cc3F)cc12,340.29,2.88,0.534,-8.57,50.0,"SER58, THR62",False
+HYB_453,CF3Ph+Indole+AcylSulf,CS(=O)(=O)NC(=O)c1c[nH]c2ccc(-c3ccc(C(F)(F)F)cc3)cc12,382.36,3.54,0.727,-8.484,85.7,Ninguno,False
+HYB_252,FPh+Indole+CONHTet,O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(F)cc3)cc12,322.3,2.74,0.54,-8.368,71.4,"ARG129, ASP79",True
+HYB_348,ClPh+Indole+CONHTet,O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(Cl)cc3)cc12,338.76,3.25,0.534,-8.349,71.4,ASP79,False

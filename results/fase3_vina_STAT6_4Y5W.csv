@@ -1,0 +1,12 @@
+name,clase,mw,vina_kcal_mol
+"Indometacina (FDA, AINE)",AINE / Bolsillo hidrofóbico,357.79,-5.087
+"Ruxolitinib (FDA, JAK1/2)",Inhibidor JAK,306.37,-5.017
+"Fenofibrato (FDA, PPAR/lípidos)",Modulador lipídico,360.84,-4.834
+"Mometasona (FDA, corticoide)",Corticoide,521.44,-4.786
+"Upadacitinib (FDA, JAK1)",Control positivo JAK1,329.33,-4.772
+"Leflunomida (FDA, inmunomodulador)",Inmunomodulador,270.21,-4.742
+AS1517499 (sonda STAT6),Inhibidor STAT6,367.49,-4.735
+"Ibuprofeno (FDA, AINE)",AINE / Ácido graso mimético,206.28,-4.27
+"Abrocitinib (FDA, JAK1)",Control positivo JAK1,323.42,-4.145
+"Rosiglitazona (FDA, PPARg)",Modulador lipídico,357.44,-4.061
+Ciclosporina A (control negativo Lipinski),Péptido cíclico grande,1018.4,-2.656

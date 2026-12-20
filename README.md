@@ -1,0 +1,26 @@
+# AsmaHumana — Investigación Computacional Multi-Ómica y *Drug Repurposing*
+
+Proyecto reproducible en Python para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación T2 aguda pero no elimina la memoria patogénica (`T_RM`), identificar dianas persistentes (**`FABP5`**) en biopsias de piel y células individuales de asma humana, y priorizar inhibidores mediante cribado virtual 3D (*drug repurposing* FDA + diseño *de novo*).
+
+## Documentación principal
+* **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para pacientes, clínicos y cualquier lector sin perfil técnico.
+* **[Documentación Técnica](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (datasets, estadística, *docking* Vina 1.2.7, diseño de 500 híbridos, limitaciones y próximos pasos).
+* **[Contexto Clínico e Hipótesis](docs/CONTEXTO.md):** Antecedentes clínicos y líneas de investigación.
+* **[Informe Ejecutivo](docs/INFORME_FINAL_PROYECTO.md)** y **[Hallazgos Cicatriz Molecular](docs/RESULTADOS_HALLAZGOS.md)**.
+
+## Estructura del proyecto
+* `docs/`: Documentación técnica, funcional y contexto clínico.
+* `src/`: Scripts reproducibles de Fases 1 a 6 (`fase1_bioinformatica.py` → `fase6_hibridacion_fabp5.py`).
+* `notebooks/`: Notebooks `00` a `12` (incluyendo visor 3D `py3Dmol` y re-puntuación `Gnina` en Colab).
+* `results/`: Tablas CSV y figuras PNG generadas en todas las fases.
+* `data/pdb/`: Estructuras cristalográficas (`5UR9`, `4LKP`, `4Y5W`, `3EYG`).
+* `tests/`: Suite de tests unitarios (`unittest`).
+
+## Cómo ejecutar
+```powershell
+# Ejecutar tests unitarios
+.\.venv\Scripts\python.exe -m unittest discover -s .\tests -t . -v
+
+# Ejecutar pipeline de Fase 1 (offline)
+.\.venv\Scripts\python.exe .\src\fase1_bioinformatica.py
+```

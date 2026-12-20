@@ -1,0 +1,18 @@
+# Python / Jupyter
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+Untitled.ipynb
+
+# Binarios y datos pesados (>50 MB o archivos intermedios de docking)
+bin/
+data/asthma/*.h5ad
+data/asthma/*.h5ad.gz
+data/*.gz
+data/docking/
+data/docking_fda/
+data/docking_corticoides/
+data/docking_hibridos/
+data/docking_live/
+results/fabp5_poses_for_colab.zip
