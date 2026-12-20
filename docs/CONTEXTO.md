@@ -64,3 +64,22 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
 * **Pendiente para mañana:**
   1. Validar `FABP5` y `S100A8/S100A9` en datos *single-cell* de asma (`GSE193816` / `GSE181710`).
   2. Escalar el cribado de `FABP5 (5UR9)` a una librería FDA completa (~2.500 fármacos) + re-puntuación con IA 3D (`Gnina`).
+
+
+---
+
+## 6. Actualización de sesión (20–21/12/2026) — Estado al cierre
+* **Visor 3D y Panel Interactivo:**
+  * Instalado `py3Dmol` en `.venv` y creado [11_visor_3D_FABP5_py3Dmol.ipynb](notebooks/11_visor_3D_FABP5_py3Dmol.ipynb).
+  * Creado dashboard interactivo y visores 3D en `artifacts` (`asmahumana_panel_1_2.html`, `fabp5_visor_3d.html`, `fabp5_hibridos_inline.html`).
+* **Cribado dirigido de corticoides FDA (`FABP5 5UR9`, sin filtro `QED >= 0,55`):**
+  * `MOMETASONE FUROATE`: **`-8,898 kcal/mol`** (#1 global), `DEXAMETHASONE`: `-8,534`, `FLUTICASONE PROPIONATE`: `-8,431`, `PREDNISONE`: `-8,309`, `BUDESONIDE`: `-8,095`, `PREDNISOLONE`: `-8,087` (`results/fase4_corticoides_FABP5_5UR9.csv`).
+* **Fase 6 — Hibridación molecular *de novo* (`500` híbridos en `FABP5 5UR9`):**
+  * Script [src/fase6_hibridacion_fabp5.py](src/fase6_hibridacion_fabp5.py): 500 híbridos únicos generados con RDKit (`Chem.molzip`) y evaluados con AutoDock Vina 1.2.7 (`500/500 OK`).
+  * Top 5 refinado (`exhaustiveness=8`, `results/fase6_hibridos_top5_FABP5.csv`): `HYB_458` (`-8,735`), `HYB_160` (`-8,570`), `HYB_453` (`-8,484`, `QED=0,727`, `85,7%` bolsillo), `HYB_252` (`-8,368`, contacto polar `ARG129` + `ASP79`), `HYB_348` (`-8,349`).
+* **Documentación y GitHub:**
+  * Creados [docs/DOCUMENTACION_TECNICA.md](docs/DOCUMENTACION_TECNICA.md) y [docs/DOCUMENTO_FUNCIONAL.md](docs/DOCUMENTO_FUNCIONAL.md), organizada la carpeta `docs/`, generados `docs/media/fabp5_3d_demo.gif` y `docs/media/fabp5_3d_showcase.png` en el `README.md`.
+  * Subido a GitHub: `https://github.com/2kAngel/Molecule_Lab_Asma_Dermatitis` (rama `main`).
+* **Pendiente para la próxima sesión:**
+  1. Ver/completar la ejecución de `notebooks/12_colab_gnina_rescore_FABP5.ipynb` (commit `ba72043`, ya con CUDA 12 + `libnvtoolsext1` + `nvidia-cusolver-cu12` y fallback `--no_gpu` para `gnina v1.3`) en Colab T4.
+  2. Opcional: cruzar selectividad `FABP5` vs `FABP4`, replicar en `GSE181710` o preparar el dossier clínico personal (Línea 4).
