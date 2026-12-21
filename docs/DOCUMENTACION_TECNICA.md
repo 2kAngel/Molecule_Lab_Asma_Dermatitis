@@ -95,10 +95,19 @@
 | **`HYB_252`** | `FPh+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(F)cc3)cc12` | 322,30 | 0,540 | **`-8,368`** | **71,4 %** | **`ARG129`**, `ASP79` |
 | **`HYB_348`** | `ClPh+Indole+CONHTet` | `O=C(Nc1nnn[nH]1)c1c[nH]c2ccc(-c3ccc(Cl)cc3)cc12` | 338,76 | 0,534 | **`-8,349`** | **71,4 %** | `ASP79` |
 
+### 4.3 Re-puntuación IA 3D (`Gnina v1.3` CNN en GPU Tesla T4, `results/fase6_gnina_rescore_FABP5.csv`)
+Se re-evaluaron las **65 poses** (Top 50 FDA + 8 corticoides + Top 5 híbridos) mediante `gnina --score_only --cnn_scoring rescore` en Google Colab:
+* **Fármacos FDA destacados por `CNNscore`:** `FLURBIPROFEN` (`0,702`, `CNNaffinity = 3,075`), `FLUMAZENIL` (`0,683`), `ETHOXZOLAMIDE` (`0,615`, `CNNaffinity = 3,752`), `NABUMETONE` (`0,589`), `ETODOLAC` (`0,554`, `CNNaffinity = 3,791`), `INDOPROFEN` (`0,532`), `ANASTROZOLE` (`0,526`), `LOXOPROFEN` (`0,520`).
+* **Validación de los híbridos *de novo* frente a `(S)-SBFI-26` (`CNNscore = 0,154`):**
+  * **`HYB_160`**: **`CNNscore = 0,615`** (#4 global de 65, 4× superior al control).
+  * **`HYB_458`**: **`CNNscore = 0,513`** (#10 global).
+  * **`HYB_252`**: **`CNNscore = 0,478`** (#14 global) | **`HYB_348`**: **`0,476`** (#15 global) | **`HYB_453`** (`AcylSulf`): `0,254`.
+* **Corticoides:** `FLUTICASONE PROPIONATE` (`CNNscore = 0,344`, **`CNNaffinity = 7,273`**) y `DEXAMETHASONE` (`0,224`, `6,867`) superan en geometría CNN a `MOMETASONE FUROATE` (`0,090`, `6,127`), filtrando el sesgo puramente hidrofóbico de Vina.
+
 ---
 
 ## 5. Limitaciones y Siguientes Pasos para Validación Experimental
-1. **Naturaleza *in silico*:** Las energías de Vina no equivalen a $IC_{50}$ ni $K_d$ experimentales; requieren re-puntuación con redes neuronales 3D (`Gnina`, notebook `12_colab_gnina_rescore_FABP5.ipynb`) y/o dinámica molecular.
+1. **Naturaleza *in silico*:** Las energías de Vina y puntuaciones CNN de `Gnina` son filtros computacionales, no equivalen a $IC_{50}$ ni $K_d$ experimentales; el siguiente nivel computacional sería dinámica molecular (MD).
 2. **Selectividad `FABP5` vs `FABP4`:** Es imprescindible realizar *docking* cruzado frente a `FABP4` (tejido adiposo/macrófagos) antes de avanzar candidatos *de novo*.
 3. **ADMET y síntesis:** Evaluar solubilidad, estabilidad microsomal y accesibilidad sintética (*SA Score*) para los derivados `Indol-CONHTet` / `Indol-AcylSulf`.
 4. **Ensayo bioquímico mínimo viable:** Desplazamiento de sonda fluorescente (ANS o NBD-estearato) sobre `FABP5` humana recombinante para `Mometasona`, `Paroxetina`, `Tofacitinib` y `HYB_453`/`HYB_252`.

@@ -49,6 +49,7 @@ Así que generamos **500 moléculas híbridas** combinando las mejores piezas de
 * El **Top 5 completo** convergió en la misma receta: un núcleo plano (**Indol**), una cola con flúor/cloro y una cabeza ácida.
 * Todas superaron a la llave experimental de laboratorio (`-8,35` a `-8,74 kcal/mol`) siendo moléculas mucho más pequeñas y ligeras que la Mometasona (`322–382` frente a `521` de masa).
 * Destacan **`HYB_453`** (ocupa el **85,7 %** del túnel con muy buenas propiedades químicas) y **`HYB_252`** (engancha directamente en el diente **`ARG129`**).
+* Al pasar todas las moléculas por una **segunda opinión con Inteligencia Artificial 3D (`Gnina`)**, cuatro de nuestros híbridos (`HYB_160`, `HYB_458`, `HYB_252`, `HYB_348`) sacaron hasta **4 veces más puntuación de encaje real** que la llave de laboratorio (`(S)-SBFI-26`), destacando **`HYB_160`** (`0,615`) y **`HYB_458`** (`0,513`), junto a fármacos ya aprobados como **`Flurbiprofeno`** (`0,702`) y **`Fluticasona`**.
 
 ---
 
