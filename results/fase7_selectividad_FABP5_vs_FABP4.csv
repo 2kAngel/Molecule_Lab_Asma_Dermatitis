@@ -1,0 +1,13 @@
+name,group,fabp5_5UR9_kcal,fabp4_2NNQ_kcal,selectividad_delta,preferencia
+FLUTICASONE PROPIONATE,Corticoide,-8.431,-7.553,-0.878,FABP5
+MOMETASONE FUROATE,Corticoide,-8.898,-8.512,-0.386,FABP5
+DEXAMETHASONE,Corticoide,-8.534,-8.949,0.415,FABP4 (off-target)
+TOFACITINIB,FDA_JAK,-7.202,-7.803,0.601,FABP4 (off-target)
+PAROXETINE,FDA_Vina_Top1,-8.097,-8.706,0.609,FABP4 (off-target)
+(S)-SBFI-26,Control,-8.077,-9.046,0.969,FABP4 (off-target)
+HYB_348,Hibrido_de_novo,-8.349,-9.388,1.039,FABP4 (off-target)
+HYB_453,Hibrido_de_novo,-8.484,-9.633,1.149,FABP4 (off-target)
+HYB_252,Hibrido_de_novo,-8.368,-9.642,1.274,FABP4 (off-target)
+HYB_458,Hibrido_de_novo,-8.735,-10.02,1.285,FABP4 (off-target)
+HYB_160,Hibrido_de_novo,-8.57,-9.909,1.339,FABP4 (off-target)
+FLURBIPROFEN,FDA_Gnina_Top1,-6.725,-8.198,1.473,FABP4 (off-target)
