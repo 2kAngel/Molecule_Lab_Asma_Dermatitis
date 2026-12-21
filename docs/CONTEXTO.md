@@ -83,3 +83,16 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
 * **Pendiente para la próxima sesión:**
   1. Ver/completar la ejecución de `notebooks/12_colab_gnina_rescore_FABP5.ipynb` (commit `ba72043`, ya con CUDA 12 + `libnvtoolsext1` + `nvidia-cusolver-cu12` y fallback `--no_gpu` para `gnina v1.3`) en Colab T4.
   2. Opcional: cruzar selectividad `FABP5` vs `FABP4`, replicar en `GSE181710` o preparar el dossier clínico personal (Línea 4).
+
+
+---
+
+## 7. Actualización de sesión (21–22/12/2026) — Estado al cierre
+* **Re-puntuación IA 3D (`Gnina v1.3` en Colab T4):**
+  * Completadas las 65 poses (`results/fase6_gnina_rescore_FABP5.csv`). Confirma la familia híbrida `Indol + CONHTet` (`HYB_160 = 0,615`, `HYB_458 = 0,513`, `HYB_252 = 0,478` vs control `(S)-SBFI-26 = 0,154`) y destaca `Flurbiprofen` (`0,702`) y `Fluticasona` (`0,344`, `CNNaffinity = 7,273`).
+* **Paso A — Selectividad cruzada `FABP5 (5UR9)` vs `FABP4 (2NNQ)` (`src/fase7_selectividad_fabp4.py`):**
+  * `results/fase7_selectividad_FABP5_vs_FABP4.csv`: `FLUTICASONE PROPIONATE` (`Δ = -0,878 kcal/mol`) y `MOMETASONE FUROATE` (`Δ = -0,386 kcal/mol`) son los únicos selectivos por `FABP5`; los híbridos *de novo* actúan como inhibidores duales (`FABP4 > FABP5`).
+* **Paso C — Dinámica Molecular `OpenMM` 1 ns a 310 K (`notebooks/13_colab_openmm_md_FABP5.ipynb`):**
+  * En 1 ns sin equilibrado restringido previo sobre `FABP5 + HYB_160`, tanto el ligando (`RMSD medio 7,17 Å`, final `10,80 Å`) como el esqueleto proteico derivaron (`~8–12,5 Å`), por lo que no se confirma estabilidad dinámica sin equilibrado restringido.
+* **Paso B — Cribado FDA completo sin filtro `QED` (`src/fase4b_cribado_fda_completo.py`):**
+  * Pausado limpiamente para continuar mañana con **reanudación automática** (las poses ya calculadas en `data/docking_fda_all/*_out.pdbqt` se reutilizan sin repetirse).
