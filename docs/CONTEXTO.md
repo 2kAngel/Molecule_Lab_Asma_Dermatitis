@@ -96,3 +96,5 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
   * En 1 ns sin equilibrado restringido previo sobre `FABP5 + HYB_160`, tanto el ligando (`RMSD medio 7,17 Å`, final `10,80 Å`) como el esqueleto proteico derivaron (`~8–12,5 Å`), por lo que no se confirma estabilidad dinámica sin equilibrado restringido.
 * **Paso B — Cribado FDA completo sin filtro `QED` (`src/fase4b_cribado_fda_completo.py`):**
   * Pausado limpiamente para continuar mañana con **reanudación automática** (las poses ya calculadas en `data/docking_fda_all/*_out.pdbqt` se reutilizan sin repetirse).
+* **Paso B completado (22/12/2026) — Cribado FDA completo sin filtro `QED` (`results/fase4b_vina_fda_completo.csv`, `1.107 / 1.110` OK):**
+  * Destacan por afinidad y relevancia clínica/química: `LOMITAPIDE` (`-10,460`), `TADALAFIL` (`-9,628`, `QED=0,693`), `FLUOCINONIDE` (`-9,424`, `QED=0,603`), `MIZOLASTINE` (`-9,365`, antihistamínico H1), `IMATINIB` (`-9,305`) y `TRIAMCINOLONE ACETONIDE` (`-9,086`, `QED=0,694`, corticoide respiratorio/dermatológico).
