@@ -1,0 +1,6 @@
+id,mw,logp,hbd,hba,tpsa,rot_bonds,fsp3,qed,lipinski_violations,veber_oral_ok,pains_count,brenk_count,brenk_alerts
+NL_1675,407.48,4.55,0,2,29.54,3,0.696,0.736,0,True,0,0,None
+NL_0669,364.49,4.04,0,2,34.47,2,0.609,0.806,0,True,0,0,None
+NL_0034,399.53,6.48,1,2,40.54,3,0.37,0.548,1,True,0,0,None
+NL_1503,394.56,7.13,1,1,20.23,4,0.379,0.499,1,True,0,0,None
+NL_0108,385.46,4.72,2,2,66.4,3,0.2,0.686,0,True,0,0,None

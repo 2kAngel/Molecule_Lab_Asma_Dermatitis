@@ -37,3 +37,9 @@
 2. **Estudio de imagen:** Valorar indicación de **TAC torácico de alta resolución** al no haberse realizado estudio de imagen pulmonar hasta la fecha.
 3. **Valoración de comorbilidades imitadoras/agravantes:** Estudio de vía aérea superior (**Otorrinolaringología**, goteo posnasal) y **Digestivo** (reflujo posprandial/nocturno).
 4. **Contexto conjunto asma–dermatitis:** Evolución paralela de ambas patologías atópicas para valorar escalón terapéutico global si procede.
+
+---
+
+## 5. Nota de Contexto Bioinformático (Proyecto Personal Fases 1–19)
+* **Base compartida asma + dermatitis:** El cruce genético (OpenTargets) y de biopsias humanas (`GSE157194` piel y `GSE193816` / `GSE181710` pulmón) muestra un eje compartido de barrera/estrés (`FLG`, `IL13`, `IL4R`, `IL7R`, `BACH2`) junto con persistencia metabólica (`FABP5`) y activación del eje de memoria **`OX40` (`TNFRSF4`) / `LTB` / `IL7R`** y pérdida de **`ADRB2`**.
+* **Relevancia clínica práctica:** Si en el futuro se valorara terapia biológica por evolución conjunta asma moderada-grave + dermatitis atópica (hoy existen anticuerpos aprobados anti-`IL4Rα` como **dupilumab** y terapias en fase 3 anti-`OX40`/`OX40L` como **rocatinlimab** / **amlitelimab** en investigación), este historial paralelo aporta contexto útil para la valoración del especialista. *(Nota: documento informativo de apoyo; cualquier decisión diagnóstica o terapéutica corresponde exclusivamente al equipo médico).*

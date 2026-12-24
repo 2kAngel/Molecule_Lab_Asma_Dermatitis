@@ -1,0 +1,86 @@
+gene,target_chembl_id,target_name,molecule_chembl_id,drug_name,max_phase,first_approval,molecule_type,action_type,mechanism_of_action
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL714,ALBUTEROL,4.0,1981.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1441059,ALBUTEROL SULFATE,4.0,1982.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1951071,ARFORMOTEROL TARTRATE,4.0,2006.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200405,BITOLTEROL MESYLATE,4.0,1984.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL27810,CELIPROLOL,4.0,,Small molecule,PARTIAL AGONIST,Beta-2 adrenergic receptor partial agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1204165,DILEVALOL HYDROCHLORIDE,4.0,1990.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200418,DOBUTAMINE HYDROCHLORIDE,4.0,1978.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201115,ESMOLOL HYDROCHLORIDE,4.0,1986.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL32800,FENOTEROL,4.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3989798,FORMOTEROL FUMARATE,4.0,2001.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1789842,INDACATEROL MALEATE,4.0,2009.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200920,ISOETHARINE HYDROCHLORIDE,4.0,1979.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201153,ISOETHARINE MESYLATE,4.0,1982.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201061,LEVALBUTEROL HYDROCHLORIDE,4.0,1999.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3989693,LEVALBUTEROL TARTRATE,4.0,2005.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201177,LEVOBUNOLOL HYDROCHLORIDE,4.0,1985.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1568057,METAPROTERENOL SULFATE,4.0,1973.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200947,METIPRANOLOL HYDROCHLORIDE,4.0,1989.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL521606,NADOLOL,4.0,1979.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201731,NEBIVOLOL HYDROCHLORIDE,4.0,2007.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL2105743,OLODATEROL HYDROCHLORIDE,4.0,2014.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200745,OXPRENOLOL HYDROCHLORIDE,4.0,1983.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL2361370,PENBUTOLOL SULFATE,4.0,1987.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL500,PINDOLOL,4.0,1982.0,Small molecule,PARTIAL AGONIST,Beta-2 adrenergic receptor partial agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200444,PIRBUTEROL ACETATE,4.0,1986.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL16476,PRONETALOL,4.0,,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1201063,PROPAFENONE HYDROCHLORIDE,4.0,1989.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1671,PROPRANOLOL HYDROCHLORIDE,4.0,1967.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200893,PROTOKYLOL HYDROCHLORIDE,4.0,1982.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1367605,RITODRINE HYDROCHLORIDE,4.0,1982.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1082607,SALMETEROL XINAFOATE,4.0,1994.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1700,SOTALOL HYDROCHLORIDE,4.0,1992.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1315867,TERBUTALINE SULFATE,4.0,1974.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL499,TIMOLOL,4.0,1978.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1200870,TIMOLOL MALEATE,4.0,1978.0,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1084172,VILANTEROL TRIFENATATE,4.0,2013.0,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL521589,BAMBUTEROL,3.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL160519,PROCATEROL,3.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3039530,ABEDITEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3545103,AZD3199,2.0,,Unknown,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3039518,BATEFENTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL2218893,BEDORADRINE SULFATE,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL321582,BUCINDOLOL,2.0,,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL2107546,BUCINDOLOL HYDROCHLORIDE,2.0,,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1094785,CARMOTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL49080,CLENBUTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL2012520,LY377604,2.0,,Small molecule,ANTAGONIST,Beta-2 adrenergic receptor antagonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1940832,MILVETEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL4297483,NAVAFENTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1240967,PF-00610355,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1095607,REPROTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL88055,RIMITEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1159717,TULOBUTEROL,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL1084173,VILANTEROL .ALPHA.-PHENYL CINNAMATE,2.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3545087,GSK159802,1.0,,Unknown,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL559180,ISOXSUPRINE HYDROCHLORIDE,1.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+ADRB2,CHEMBL210,Beta-2 adrenergic receptor,CHEMBL3916700,LAS190792,1.0,,Small molecule,AGONIST,Beta-2 adrenergic receptor agonist
+IL4R,CHEMBL3580490,Interleukin-4 receptor subunit alpha,CHEMBL2108675,DUPILUMAB,4.0,2017.0,Antibody,ANTAGONIST,Interleukin-4 receptor subunit alpha antagonist
+IL4R,CHEMBL3831285,Interleukin 13 receptor,CHEMBL2108583,CINTREDEKIN BESUDOTOX,3.0,,Protein,BINDING AGENT,Interleukin 13 receptor binding agent
+IL6R,CHEMBL2364155,Interleukin-6 receptor subunit alpha,CHEMBL2108730,SARILUMAB,4.0,2017.0,Antibody,ANTAGONIST,Interleukin-6 receptor alpha subunit antagonist
+IL6R,CHEMBL3137266,IL6Ralpha/GP130,CHEMBL3833307,SATRALIZUMAB,4.0,2020.0,Antibody,ANTAGONIST,IL6Ralpha/GP130 antagonist
+IL6R,CHEMBL2364155,Interleukin-6 receptor subunit alpha,CHEMBL1237022,TOCILIZUMAB,4.0,2005.0,Antibody,INHIBITOR,Interleukin-6 receptor alpha subunit inhibitor
+IL6R,CHEMBL2364155,Interleukin-6 receptor subunit alpha,CHEMBL4650406,LEVILIMAB,3.0,,Antibody,INHIBITOR,Interleukin-6 receptor alpha subunit inhibitor
+IL6R,CHEMBL2364155,Interleukin-6 receptor subunit alpha,CHEMBL3833343,VOBARILIZUMAB,2.0,,Antibody,INHIBITOR,Interleukin-6 receptor alpha subunit inhibitor
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3707395,ELAFIBRANOR,4.0,2024.0,Small molecule,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL230158,SELADELPAR,4.0,2024.0,Small molecule,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3989960,SELADELPAR LYSINE,4.0,2024.0,Small molecule,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3559683,Peroxisome proliferator-activated receptor,CHEMBL264374,BEZAFIBRATE,3.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor agonist
+PPARD,CHEMBL3559683,Peroxisome proliferator-activated receptor,CHEMBL4650349,CHIGLITAZAR,3.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3545186,FONADELPAR,3.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3559683,Peroxisome proliferator-activated receptor,CHEMBL4091374,LANIFIBRANOR,3.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3545176,DB959,2.0,,Unknown,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL38943,GW501516,2.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3559683,Peroxisome proliferator-activated receptor,CHEMBL1232583,INDEGLITAZAR,2.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor agonist
+PPARD,CHEMBL3559683,Peroxisome proliferator-activated receptor,CHEMBL2104984,SODELGLITAZAR,2.0,,Small molecule,AGONIST,Peroxisome proliferator-activated receptor agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3545295,AVE0847,1.0,,Unknown,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3544958,CER-002,1.0,,Unknown,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+PPARD,CHEMBL3979,Peroxisome proliferator-activated receptor delta,CHEMBL3545114,KD3010,1.0,,Unknown,AGONIST,Peroxisome proliferator-activated receptor delta agonist
+TNFRSF4,CHEMBL3989383,Tumor necrosis factor receptor superfamily member 4,CHEMBL4297883,IVUXOLIMAB,3.0,,Antibody,AGONIST,Tumor necrosis factor receptor superfamily member 4 agonist
+TNFRSF4,CHEMBL3989383,Tumor necrosis factor receptor superfamily member 4,CHEMBL4594567,ROCATINLIMAB,3.0,,Antibody,ANTAGONIST,Tumor necrosis factor receptor superfamily member 4 antagonist
+TNFRSF4,CHEMBL3989383,Tumor necrosis factor receptor superfamily member 4,CHEMBL4297968,GSK-3174998,2.0,,Unknown,AGONIST,Tumor necrosis factor receptor superfamily member 4 agonist
+TNFRSF4,CHEMBL3989383,Tumor necrosis factor receptor superfamily member 4,CHEMBL2109531,MEDI-6469,2.0,,Unknown,AGONIST,Tumor necrosis factor receptor superfamily member 4 agonist
+TNFRSF4,CHEMBL3989383,Tumor necrosis factor receptor superfamily member 4,CHEMBL4594546,TELAZORLIMAB,2.0,,Antibody,ANTAGONIST,Tumor necrosis factor receptor superfamily member 4 antagonist
+TNFSF4,CHEMBL3712900,Tumor necrosis factor ligand superfamily member 4,CHEMBL4594569,AMLITELIMAB,3.0,,Antibody,INHIBITOR,Tumor necrosis factor ligand superfamily member 4 inhibitor
+TNFSF4,CHEMBL3712900,Tumor necrosis factor ligand superfamily member 4,CHEMBL2108720,OXELUMAB,2.0,,Antibody,INHIBITOR,Tumor necrosis factor ligand superfamily member 4 inhibitor

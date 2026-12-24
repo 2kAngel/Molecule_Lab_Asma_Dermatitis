@@ -257,3 +257,24 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **3. Asma grave en reposo (`GSE181710`, `CD4+` `SA` vs. `MA`, `results/fase18_asma_grave_gse181710_ox40.csv`):**
   * Sin estímulo agudo, **`OX40`**, **`LTB`** e **`IL7R`** no están elevados en reposo (`OX40` `21,1 % → 16,8 %`), pero **`BACH2`** (`4,9 % → 3,6 %`, `FDR = 9,37e-7`), **`CTLA4`** (`36,4 % → 26,6 %`, `FDR = 0`), **`FOXP3`** (`6,5 % → 5,2 %`) y **`PDCD1`** (`14,8 % → 12,4 %`) están reprimidos mientras **`FABP5`** sube (`32,2 % → 38,0 %`, `+0,115`, `FDR = 1,64e-37`).
   * **Modelo unificado (`results/fase18_ox40_il7r_3_sitios.png`):** en reposo grave domina la **pérdida de frenos (`BACH2`/`CTLA4`) + supervivencia lipídica (`FABP5`)**; al activarse el brote (piel o pulmón con alérgeno) se dispara el circuito **`OX40` + `LTB` + `IL7R` + `CCR7`**, resistente a Dupilumab.
+
+
+---
+
+## 13. Fases 19 y 20 — Fármacos Clínicos en Dianas Raíz (ChEMBL) y Validación ADMET / Multi-Semilla (`NL_1675`, `NL_0669`)
+
+### 13.1 Fase 19 — Fármacos clínicos sobre dianas raíz (`src/fase19_farmacos_raiz_clinicos.py`)
+* **Resultado (`results/fase19_farmacos_raiz_chembl.csv`, `85` registros en ChEMBL):**
+  * **`TNFRSF4` (`OX40`):** `5` fármacos en ensayos clínicos (`0` aprobados aún), destacando los antagonistas **`ROCATINLIMAB`** (Fase 3) y **`TELAZORLIMAB`** (Fase 2).
+  * **`TNFSF4` (`OX40L`):** `2` inhibidores en ensayos clínicos: **`AMLITELIMAB`** (Fase 3) y **`OXELUMAB`** (Fase 2).
+  * **`IL6R`:** `5` fármacos (`3` aprobados Fase 4: **`SARILUMAB`**, **`SATRALIZUMAB`**, **`TOCILIZUMAB`**).
+  * **`IL4R`:** `2` fármacos (**`DUPILUMAB`** Fase 4).
+  * **`ADRB2`:** `57` fármacos (`36` aprobados Fase 4).
+  * **`PPARD`:** `14` fármacos (`ELAFIBRANOR`, `SELADELPAR` aprobados, todos **agonistas** — no antagonistas).
+  * **Huecos terapéuticos (`0` fármacos con mecanismo en ChEMBL):** `IL7R`, `BACH2`, `ALOX15`, `FABP5`, `HIF1A` y `STAT3`.
+
+### 13.2 Fase 20 — Validación ADMET y Estabilidad Multi-Semilla (`src/fase20_validacion_nl1675_nl0669.py`)
+* **Seguridad medicinal (`results/fase20_admet_candidatos.csv`):** tanto **`NL_1675`** (`MW = 407,48`, `logP = 4,55`, `TPSA = 29,54`, `Fsp3 = 0,696`, `QED = 0,736`) como **`NL_0669`** (`MW = 364,49`, `logP = 4,04`, `TPSA = 34,47`, `Fsp3 = 0,609`, `QED = 0,806`) pasan con **`0` violaciones de Lipinski**, **`Veber = True`**, **`0` alertas PAINS** y **`0` alertas Brenk**.
+* **Estabilidad Vina `exhaustiveness=16` (`5` semillas, `results/fase20_multiseed_exh16_resumen.csv`):**
+  * **`NL_1675`:** `FABP5 -9,278 ± 0,015`, `PPARD -9,535 ± 0,008`, `ALOX15 -9,592 ± 0,024` (media `-9,468`) frente a **`ABL1 -7,835 ± 0,014 kcal/mol`** (brecha `-1,633 kcal/mol`).
+  * **`NL_0669`:** `FABP5 -9,622 ± 0,014`, `PPARD -9,593 ± 0,021`, `ALOX15 -8,965 ± 0,017` (media `-9,393`) frente a **`ABL1 -7,914 ± 0,014 kcal/mol`** (brecha `-1,479 kcal/mol`).
