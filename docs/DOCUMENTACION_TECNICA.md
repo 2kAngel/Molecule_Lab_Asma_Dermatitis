@@ -188,3 +188,19 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **Pulmón asmático (`AA` vs. `AC`, `results/fase11b_factores_locales_pulmon.csv`):**
   * **Réplicas compartidas:** **`CCR4`** (`3,7 % → 19,3 %` en `T_cells Ag`, `FDR = 0`), **`SELPLG`** (`16,1 % → 26,7 %`, `FDR = 1,12e-15`), **`OSMR`** (`15,7 % → 38,0 %` en epitelio `Ag`, `FDR = 0`), **`LCN2`** (`71,4 % → 82,1 %`), **`TLR2`** (`FDR = 5,4e-6`), **`KRT6A/16/17`**, caída de **`SLPI`** en basal (`-0,427`, `FDR = 1,26e-43`) y caída de **`ADRB2`** en linfocitos T (`6,6 % → 2,0 %` en `Ag`, `FDR = 3,96e-21`).
   * **Diferencia clave:** `CLEC7A` no se replica en epitelio bronquial (expresión restringida a compartimento mieloide/piel).
+
+
+---
+
+## 9. Fases 12 y 13 — Circuito `ADRB2` y Cribado Multidiana (`PPARD + ALOX15 + FABP5`)
+
+### 9.1 Regresión del freno `ADRB2` (`src/fase12_regresion_ADRB2.py`)
+* En linfocitos T de vía aérea (`GSE193816 Ag`, `results/fase12_adrb2_correlaciones_pulmon.csv`), las células `ADRB2+` presentan **`IL13 = 0,000`** (vs. `0,101` en `ADRB2-`, `p = 0,013`), **`CCR4`** reducido a ~1/5 (`0,089` vs. `0,479`, `p = 3,5e-7`), **`IL4R`** a menos de la mitad (`0,421` vs. `0,916`, `p = 1,17e-6`), **`HIF1A`** (`0,531` vs. `0,921`, `p = 9,0e-5`) y **`NFKB1/RELB`** reducidos (`p = 2,6e-4`).
+
+### 9.2 Cribado 3D Multidiana (`src/fase13_cribado_multidiana_raiz.py`, `61` fármacos FDA)
+* **Estructuras evaluadas:** `PPARD` (`3TKM.pdb`), `ALOX15` (`4NRE.pdb`) y `FABP5` (`5UR9.pdb`).
+* **Top multidiana (`results/fase13_multidiana_PPARD_ALOX15_FABP5.csv`):**
+  * **`IMATINIB`** (#1 global, media **`-9,823 kcal/mol`**): `PPARD -9,554`, `ALOX15 -10,610`, `FABP5 -9,305` (y selectivo `Δ = -4,004` vs `FABP4`).
+  * **`TADALAFIL`** (media `-9,056`, `QED = 0,693`): `PPARD -8,573`, `ALOX15 -8,968`, `FABP5 -9,628`.
+  * **`MIZOLASTINE`** (media `-8,931`, antihistamínico H1): `PPARD -8,229`, `ALOX15 -9,198`, `FABP5 -9,365`.
+  * **`TRIAMCINOLONE ACETONIDE`** (media `-8,401`, `QED = 0,694`): `ALOX15 -9,120`, `FABP5 -9,086`.
