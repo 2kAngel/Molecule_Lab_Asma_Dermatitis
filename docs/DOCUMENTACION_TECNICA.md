@@ -135,3 +135,28 @@ Se re-evaluaron las **65 poses** (Top 50 FDA + 8 corticoides + Top 5 híbridos) 
 2. **Selectividad `FABP5` vs `FABP4`:** Ya ejecutada en *docking* cruzado; confirma que los corticoides esteroideos y `Imatinib` prefieren `FABP5`, mientras los híbridos `Indol-CONHTet` requieren optimización estérica si se busca selectividad sistémica frente a `FABP4`.
 3. **ADMET y síntesis:** Evaluar solubilidad, estabilidad microsomal y accesibilidad sintética (*SA Score*) para los derivados `Indol-CONHTet`.
 4. **Ensayo bioquímico mínimo viable:** Desplazamiento de sonda fluorescente (ANS o NBD-estearato) sobre `FABP5` humana recombinante para **`Fluticasona`**, **`Fluocinonide`**, **`Triamcinolone`**, **`Imatinib`** y **`HYB_160`/`HYB_252`**.
+
+
+---
+
+## 6. Rama B — Causa Raíz (Barrera, Alarmas, Frenos `Treg`) y Puente Piel ↔ Pulmón (`Fase 9`)
+
+Para investigar *por qué* el sistema inmune interpreta mal señales inofensivas frente a personas sanas y qué une exactamente la dermatitis con el asma, `src/fase9_causa_raiz_piel_pulmon.py` analizó los tres ejes anteriores a la inflamación efectora:
+
+### 6.1 Piel humana (`GSE157194`, `AN_m0` sano vs. `AL_m0` dermatitis vs. `Dupilumab_m3`)
+* **Barrera física defectuosa incluso tras 3 meses de Dupilumab (`results/fase9_ejes_causa_raiz_piel.csv`):**
+  * **`FLG2`:** `-1,327 log2FC` (`FDR = 3,56e-8`), persiste baja tras Dupilumab (`-0,732`, `FDR = 0,013`).
+  * **`CLDN1` (uniones estrechas):** `-0,863 log2FC` (`FDR = 3,10e-12`), persiste baja tras Dupilumab (`-0,798`, `FDR = 0,00022`).
+  * **`SPINK5` (inhibidor de proteasas):** `-0,436 log2FC` (`FDR = 1,20e-6`), persiste bajo tras Dupilumab (`-0,470`, `FDR = 0,010`).
+  * **`LOR`** (`-1,101`) y **`FLG`** (`-0,555`) sí se normalizan con Dupilumab.
+* **Alarmas epiteliales:** `S100A8` (`+4,52`), `S100A9` (`+3,88`), `S100A7` (`+2,51`) y `KRT16` (`+3,64`) permanecen significativamente elevados tras Dupilumab.
+
+### 6.2 Pulmón humano (`GSE193816`, Controles alérgicos sin asma `AC` vs. Asmáticos `AA`)
+* **Frenos de tolerancia `Treg` en linfocitos T (`results/fase9_ejes_causa_raiz_pulmon_tcells.csv`):**
+  * **En reposo basal (`Bln`, antes del alérgeno):** los asmáticos (`AA`) presentan **menos freno basal** que los alérgicos sin asma (`AC`): **`TGFB1`** (`1,134` vs. `1,396`, `FDR = 4,25e-5`) y **`PDCD1` / PD-1** (`0,298` vs. `0,490`, `FDR = 8,53e-9`).
+  * **Tras alérgeno (`Ag`):** `FOXP3` (`1,5 % → 10,3 %`, `FDR = 2,77e-38`), `CTLA4` (`7,5 % → 16,9 %`, `FDR = 4,18e-24`) y `TIGIT` (`17,9 % → 25,0 %`, `FDR = 4,03e-9`) suben de forma reactiva tardía, cuando el epitelio ya ha disparado `CCL26` (`+1,762`) y `POSTN` (`+1,749`).
+
+### 6.3 Puente Exacto Piel ↔ Pulmón (`results/fase9_puente_piel_pulmon.csv`)
+Cruce genómico de genes alterados en la misma dirección (`FDR < 0,05`) en piel (`AL_m0` vs `AN_m0`, `|log2FC| >= 1,0`) y epitelio bronquial (`AA` vs `AC` tras `Ag`):
+* **Suben en ambos órganos:** **`SERPINB4`** (`+4,20` piel / `+2,28` pulmón, `FDR=0`), **`SERPINB3`** (`+2,53` / `+0,98`), **`KRT6A`** (`+3,12` / `+0,69`, persiste `+2,00` tras Dupilumab), **`ALOX15`** (`+1,03` / `+1,99`), **`TNC`** (`+1,51` / `+1,33`), **`KRT17`** (`+1,95` / `+0,60`, persiste `+1,23`), **`HAS3`** (`+1,59` / `+0,67`), **`MMP1`** (`+2,53` / `+0,37`, persiste `+1,96`) y **`CH25H`** (`+1,29` / `+0,57`, persiste `+0,83`).
+* **Baja en ambos órganos:** **`MSMB`** (`-1,20` piel, persiste `-0,95` tras Dupilumab / `-0,72` pulmón, `FDR = 1,10e-15`).

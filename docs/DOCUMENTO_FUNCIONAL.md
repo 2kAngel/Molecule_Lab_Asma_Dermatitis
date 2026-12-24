@@ -69,3 +69,17 @@ Así que generamos **500 moléculas híbridas** combinando las mejores piezas de
 * **Panel interactivo completo:** [asmahumana_panel_1_2.html](file:///C:/Users/legna/.gemini/antigravity/brain/fc1222b1-5379-40d3-a234-506002171536/asmahumana_panel_1_2.html)
 * **Visor 3D en JupyterLab:** [11_visor_3D_FABP5_py3Dmol.ipynb](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/notebooks/11_visor_3D_FABP5_py3Dmol.ipynb)
 * **Resumen de contexto clínico:** [CONTEXTO.md](CONTEXTO.md)
+
+
+---
+
+## 6. Rama B — Buscando la Causa Raíz (¿por qué falla frente a una persona sana?)
+
+Además de buscar fármacos para frenar `FABP5` (Rama A), abrimos una segunda línea (**Fase 9**) para entender **por qué el cuerpo interpreta mal los alérgenos** respecto a una persona sana y **qué conecta la piel con el pulmón**:
+
+1. **En la piel (`GSE157194`), la puerta física sigue abierta incluso con Dupilumab:**
+   * Proteínas que sellan la piel como **`CLDN1`** (el "cemento" entre células), **`FLG2`** y **`SPINK5`** están hundidas frente a piel sana y **no terminan de recuperarse tras 3 meses de Dupilumab**. Mientras la puerta siga entreabierta, siguen entrando alérgenos y saltando las alarmas (`S100A8/S100A9`).
+2. **En el pulmón (`GSE193816`), el freno llega tarde:**
+   * Comparando personas alérgicas **sin asma (`AC`)** frente a **con asma (`AA`)**, los asmáticos tienen **menos freno basal en reposo** (`PDCD1` casi a la mitad y `TGFB1` más bajo antes de que llegue el alérgeno). Cuando entra el alérgeno, intentan echar el freno (`FOXP3`, `CTLA4`), pero ya es tarde.
+3. **El puente exacto Piel ↔ Pulmón (Marcha Atópica):**
+   * Al cruzar todo el genoma de piel y bronquio, ambos órganos comparten un núcleo exacto de estrés epitelial y lípidos: suben **`SERPINB4`**, **`SERPINB3`**, **`KRT6A/KRT17`**, **`ALOX15`**, **`CH25H`**, **`TNC`/`MMP1`**, y se pierde en ambos una proteína protectora de mucosas llamada **`MSMB`**.

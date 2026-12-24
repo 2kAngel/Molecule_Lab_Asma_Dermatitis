@@ -101,3 +101,7 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
 * **Sesión 24/12/2026 — Pasos 1 y 2 completados:**
   * **Paso 2 (`GSE181710`):** Validado en `27.358` CD4+ BAL (`MA` vs `SA`): `FABP5` en `TRMDP` (`0,611`) es ~4× superior a `TCM`/`Treg`, `FABP4` es nulo (`0,009`), y `FABP5` + `ITGAE` + `CPT1A` suben en asma grave (`FDR = 3,08e-17` en `T_RM`).
   * **Paso 1 (`OpenMM MD` equilibrado, `results/fase8_openmm_md_comparativa.csv`):** Con equilibrado `50 ps` (`100 K -> 310 K`, `2 fs`) + `1,0 ns` libre en T4: **`HYB_252`** fue el más estable (`3,78 Å` medio, `3,79 Å` final), seguido de **`IMATINIB`** (`4,24 Å` medio, `3,55 Å` final) y **`FLUTICASONE_PROPIONATE`** (`4,16 Å` medio, `5,32 Å` final).
+* **Fase 9 completada (24/12/2026) — Causa Raíz y Puente Piel ↔ Pulmón (`src/fase9_causa_raiz_piel_pulmon.py`):**
+  * Piel: `FLG2`, `CLDN1` y `SPINK5` siguen significativamente bajas tras Dupilumab.
+  * Pulmón: en reposo (`Bln`), los asmáticos (`AA`) tienen menos freno basal (`PDCD1` y `TGFB1`) que los alérgicos sin asma (`AC`).
+  * Puente compartido Piel ↔ Pulmón (`results/fase9_puente_piel_pulmon.csv`): `SERPINB4`, `SERPINB3`, `KRT6A`, `ALOX15`, `TNC`, `KRT17`, `HAS3`, `MMP1`, `CH25H` (suben en ambos) y `MSMB` (baja en ambos).
