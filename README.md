@@ -12,7 +12,7 @@ Rotación 3D de las poses de **AutoDock Vina 1.2.7** para nuestro híbrido líde
 
 ## Documentación principal
 * **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para pacientes, clínicos y cualquier lector sin perfil técnico.
-* **[Documentación Técnica](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (Fases 1–11B: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal y factores locales).
+* **[Documento Técnico](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (Fases 1–15: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal, factores locales, 2.000 llaves anti-`ABL1` y GWAS compartido OpenTargets).
 * **[Dossier Clínico Personal](docs/DOSSIER_CLINICO_PERSONAL.md):** Resumen estructurado de evolución clínica, medicación y patrón de síntomas para consulta médica.
 * **[Contexto Clínico e Hipótesis](docs/CONTEXTO.md):** Antecedentes clínicos y registro cronológico.
 * **[Informe Ejecutivo](docs/INFORME_FINAL_PROYECTO.md)** y **[Hallazgos Cicatriz Molecular](docs/RESULTADOS_HALLAZGOS.md)**.

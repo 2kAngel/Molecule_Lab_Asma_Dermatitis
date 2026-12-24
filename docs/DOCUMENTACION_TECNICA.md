@@ -204,3 +204,25 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
   * **`TADALAFIL`** (media `-9,056`, `QED = 0,693`): `PPARD -8,573`, `ALOX15 -8,968`, `FABP5 -9,628`.
   * **`MIZOLASTINE`** (media `-8,931`, antihistamínico H1): `PPARD -8,229`, `ALOX15 -9,198`, `FABP5 -9,365`.
   * **`TRIAMCINOLONE ACETONIDE`** (media `-8,401`, `QED = 0,694`): `ALOX15 -9,120`, `FABP5 -9,086`.
+
+
+---
+
+## 10. Fases 14, 14B y 15 — Escape de `ABL1` (2.000 Llaves No Lineales) y Raíz Genética Compartida (OpenTargets)
+
+### 10.1 Fase 14 y 14B — Rediseño geométrico anti-`ABL1` (`src/fase14_imatinib_limpio.py`, `src/fase14b_2000_llaves_no_abl1.py`)
+* **Problema detectado en Fase 14:** Al evaluar 26 análogos lineales de `Imatinib` (manteniendo el eje central `toluamida`) frente a `ABL1 (2HYY)`, todos conservaron afinidad muy alta por la quinasa (`-10,22` a `-11,54 kcal/mol`).
+* **Estrategia Fase 14B (2.000 llaves *de novo* no lineales):** Generación combinatoria (`RDKit Chem.molzip`) de 2.000 moléculas únicas con núcleos voluminosos/doblados (`adamantano`, `indol-adamantilo`, `espiro-piperidina`, `espiro-isoindolinona`, anillos `orto/meta`), filtradas a `MW 250–460`, `RotBonds <= 6` y `QED >= 0,40`.
+  * **Etapa 1 (`results/fase14b_2000_fabp5.csv`):** Cribado completo de las 2.000 moléculas en `FABP5 (5UR9)` (`exhaustiveness=2`).
+  * **Etapa 2 (`results/fase14b_top80_vs_ABL1.csv`, `results/fase14b_ganadores_sin_ABL1.png`):** Re-evaluación del Top 80 (`exhaustiveness=4`) en `FABP5_5UR9`, `PPARD_3TKM`, `ALOX15_4NRE` y `ABL1_2HYY`.
+* **Candidatos destacados que rompen la barrera de `-8,0 kcal/mol` en `ABL1`:**
+  * **`NL_1675`** (#70/2.000 en `FABP5`, #1 en selectividad, `QED = 0,736`): `FABP5 -9,299`, `PPARD -9,524`, `ALOX15 -9,568` (`media_3_lip = -9,464`) frente a **`ABL1 -7,835`** (`gain_media_vs_ABL1 = -1,629 kcal/mol`).
+  * **`NL_0669`** (#21/2.000, #5 en selectividad, `QED = 0,806`): `FABP5 -9,592`, `PPARD -9,596`, `ALOX15 -8,961` (`media_3_lip = -9,383`) frente a **`ABL1 -7,947`** (`gain = -1,436 kcal/mol`).
+  * **`NL_0034`** (#43/2.000, #6 en selectividad, `QED = 0,548`): `FABP5 -9,338`, `PPARD -8,649`, `ALOX15 -10,280` (`media_3_lip = -9,422`) frente a **`ABL1 -7,997`** (`gain = -1,425 kcal/mol`).
+  * **`NL_1503`** (#15/2.000, #10 en selectividad, `QED = 0,499`): `FABP5 -9,678`, `PPARD -7,969`, `ALOX15 -9,313` frente a **`ABL1 -7,669`** (`gain = -1,318 kcal/mol`).
+  * **`NL_0108`** (#31/2.000, #13 en selectividad, `QED = 0,686`): `FABP5 -9,554`, `PPARD -9,531`, `ALOX15 -8,312` frente a **`ABL1 -7,905`** (`gain = -1,227 kcal/mol`).
+
+### 10.2 Fase 15 — Genética de raíz compartida Asma + Dermatitis (`src/fase15_adn_gwas_compartido.py`)
+* **Fuente:** API GraphQL de **OpenTargets** cruzando `MONDO_0004979` (asma) y `MONDO_0004980` (dermatitis atópica) (`results/fase15_adn_nuestros_genes.csv`, `results/fase15_adn_top_compartidos_asma_derma.csv`).
+* **Genes de raíz compartidos en el ADN:** `FLG` (`0,9785` asma / `0,9524` derma, `shared = 0,9319`, #1 global), `IL13` (`0,9610` / `0,9292`, `shared = 0,8930`), `IL4R` (`0,9585` / `0,5979`), `IL33` (`0,9337` / `0,5390`), `NFKB1` (`0,6050` / `0,7545`), `ALOX15` (`0,7502` / `0,5957`), `PDCD1` (`0,5316` / `0,6191`), `FLG2` (`0,5236` / `0,5729`), `CCR4` (`0,4282` / `0,2079`), junto con `IL7R` (`0,9704` / `0,9491`), `IL6R` (`0,9156` / `0,9546`), `BACH2` (`0,9545` / `0,8272`), `IL2RA` (`0,8524` / `0,8531`) y `TLR1` (`0,9168` / `0,7465`).
+* **Consecuencias locales / no GWAS (`0,0000`):** `FABP5`, `HIF1A`, `SERPINB3/B4` y `ADRB2` no aparecen como origen primario en GWAS, confirmando que son mediadores o frenos que fallan aguas abajo en el tejido.
