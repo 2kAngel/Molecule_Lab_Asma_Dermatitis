@@ -226,3 +226,21 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **Fuente:** API GraphQL de **OpenTargets** cruzando `MONDO_0004979` (asma) y `MONDO_0004980` (dermatitis atópica) (`results/fase15_adn_nuestros_genes.csv`, `results/fase15_adn_top_compartidos_asma_derma.csv`).
 * **Genes de raíz compartidos en el ADN:** `FLG` (`0,9785` asma / `0,9524` derma, `shared = 0,9319`, #1 global), `IL13` (`0,9610` / `0,9292`, `shared = 0,8930`), `IL4R` (`0,9585` / `0,5979`), `IL33` (`0,9337` / `0,5390`), `NFKB1` (`0,6050` / `0,7545`), `ALOX15` (`0,7502` / `0,5957`), `PDCD1` (`0,5316` / `0,6191`), `FLG2` (`0,5236` / `0,5729`), `CCR4` (`0,4282` / `0,2079`), junto con `IL7R` (`0,9704` / `0,9491`), `IL6R` (`0,9156` / `0,9546`), `BACH2` (`0,9545` / `0,8272`), `IL2RA` (`0,8524` / `0,8531`) y `TLR1` (`0,9168` / `0,7465`).
 * **Consecuencias locales / no GWAS (`0,0000`):** `FABP5`, `HIF1A`, `SERPINB3/B4` y `ADRB2` no aparecen como origen primario en GWAS, confirmando que son mediadores o frenos que fallan aguas abajo en el tejido.
+
+
+---
+
+## 11. Fases 16 y 17 — Investigación de la Raíz Compartida (`BACH2/IL7R`, `ADRB2/OX40` y Células Basales)
+
+### 11.1 Fase 16 — Puente `BACH2` / `IL7R` entre el ADN y los frenos (`src/fase16_raiz_bach2_il7r.py`)
+* **Piel (`GSE157194`, `results/fase16_piel_adn_frenos.csv`):** `BACH2` está significativamente reprimido en el brote (`-0,467`, `FDR = 1,65e-5`, residual Dupilumab `-0,215`), mientras **`IL7R`** (`+1,218`, `FDR = 1,17e-8`) e **`IL2RA`** (`+1,083`, residual `+0,769`, `FDR = 0,043`) están disparados.
+* **Pulmón `T_cells` (`GSE193816`, `results/fase16_pulmon_tcells_AA_vs_AC.csv`, `fase16_puente_bach2_il7r_correlaciones.csv`):**
+  * Tras alérgeno (`Ag`), `IL7R` sube en asmáticos (`51,4 % → 66,5 %`, `FDR = 3,39e-18`) junto con `IL4R` (`9,8 % → 34,0 %`), `IL6R` (`4,8 % → 20,3 %`), `IL2RA` (`4,4 % → 19,7 %`) y `CCR4` (`3,7 % → 19,3 %`).
+  * **Polarización exacta de `IL7R` (`CD127`):** las células `IL7R+` presentan ~3× menos `FOXP3` (`0,149` vs. `0,467`, `rho = -0,180`, `p = 2,5e-49`), menos `TIGIT` (`rho = -0,149`), `CTLA4` (`rho = -0,110`) y `ADRB2` (`rho = -0,047`), pero casi el doble de `IL4R` (`1,108` vs. `0,566`, `rho = +0,114`).
+
+### 11.2 Fase 17 — Barrido global de `ADRB2` (`OX40`/`LTB`) y Barrera Basal (`src/fase17_raiz_adrb2_y_barrera.py`)
+* **Opción 2 — Qué ocupa el lugar cuando falta `ADRB2` (`results/fase17_adrb2_global_tcells.csv`):**
+  * En linfocitos T pulmonares (`Ag`), las células `ADRB2-` sobreexpresan **`LTB`** (`3,096` vs. `1,759`, `FDR = 2,9e-15`), **`TNFRSF4` (`OX40`, `1,095` vs. `0,118`, ~9,3× mayor, `FDR = 2,9e-15`)**, `TNFRSF18` (`GITR`, `0,838` vs. `0,216`), `TNFRSF25`, `CCR7` e `IL7R` (`2,796` vs. `2,213`).
+  * Por el contrario, `ADRB2+` identifica linfocitos citotóxicos residentes (`CD8A`, `GZMA`, `GZMB`, `PRF1`, `NKG7`, `CCL4`, `CCL5`), indicando que la caída de `ADRB2` (`6,6 % → 2,0 %`) refleja el desplazamiento de `CD8+` residentes por células `CD4+` de memoria patogénica `IL7R+ OX40(TNFRSF4)+`.
+* **Opción 3 — Células basales bronquiales (`results/fase17_basal_barrera_pulmon.csv`, `fase17_basal_barrera.png`):**
+  * En basales (`AA` vs. `AC`, `Ag`), `FLG` es casi nulo en bronquio (`0,0013`), cae el escudo **`SLPI`** (`5,339 → 5,161`, `FDR = 3,52e-4`) y se disparan **`SERPINB4`** (`+2,898`, `FDR = 0`), **`ALOX15`** (`+2,210`, `FDR = 0`), **`SERPINB3`** (`+1,331`), **`KRT6A`** (`+1,266`, `FDR = 0`), **`KRT17`** (`+0,789`), **`STAT3`** (`+0,478`) y **`HIF1A`** (`+0,402`).
