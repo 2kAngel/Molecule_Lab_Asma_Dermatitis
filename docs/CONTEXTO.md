@@ -98,3 +98,6 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
   * Pausado limpiamente para continuar mañana con **reanudación automática** (las poses ya calculadas en `data/docking_fda_all/*_out.pdbqt` se reutilizan sin repetirse).
 * **Paso B completado (22/12/2026) — Cribado FDA completo sin filtro `QED` (`results/fase4b_vina_fda_completo.csv`, `1.107 / 1.110` OK):**
   * Destacan por afinidad y relevancia clínica/química: `LOMITAPIDE` (`-10,460`), `TADALAFIL` (`-9,628`, `QED=0,693`), `FLUOCINONIDE` (`-9,424`, `QED=0,603`), `MIZOLASTINE` (`-9,365`, antihistamínico H1), `IMATINIB` (`-9,305`) y `TRIAMCINOLONE ACETONIDE` (`-9,086`, `QED=0,694`, corticoide respiratorio/dermatológico).
+* **Sesión 24/12/2026 — Pasos 1 y 2 completados:**
+  * **Paso 2 (`GSE181710`):** Validado en `27.358` CD4+ BAL (`MA` vs `SA`): `FABP5` en `TRMDP` (`0,611`) es ~4× superior a `TCM`/`Treg`, `FABP4` es nulo (`0,009`), y `FABP5` + `ITGAE` + `CPT1A` suben en asma grave (`FDR = 3,08e-17` en `T_RM`).
+  * **Paso 1 (`OpenMM MD` equilibrado, `results/fase8_openmm_md_comparativa.csv`):** Con equilibrado `50 ps` (`100 K -> 310 K`, `2 fs`) + `1,0 ns` libre en T4: **`HYB_252`** fue el más estable (`3,78 Å` medio, `3,79 Å` final), seguido de **`IMATINIB`** (`4,24 Å` medio, `3,55 Å` final) y **`FLUTICASONE_PROPIONATE`** (`4,16 Å` medio, `5,32 Å` final).

@@ -116,7 +116,17 @@ Se re-evaluaron las **65 poses** (Top 50 FDA + 8 corticoides + Top 5 híbridos) 
 * **Selectividad (`src/fase7_selectividad_fabp4.py`, `src/fase7b_selectividad_top20_fda.py`):**
   * **Selectivos por `FABP5` ($\Delta = \text{FABP5} - \text{FABP4} < 0$):** **`IMATINIB`** ($\Delta = -4,004$), **`LOMITAPIDE`** ($\Delta = -1,817$), **`FLUOCINONIDE`** ($\Delta = -1,765$), **`TRIAMCINOLONE ACETONIDE`** ($\Delta = -1,661$), **`FLUTICASONE PROPIONATE`** ($\Delta = -0,878$) y **`MOMETASONE FUROATE`** ($\Delta = -0,386$).
   * **Inhibidores duales (`FABP4 >= FABP5`):** los 5 híbridos *de novo* (`HYB_160..348`, $\Delta = +1,04$ a $+1,34$), `(S)-SBFI-26` ($\Delta = +0,97$), `TADALAFIL` ($\Delta = +0,68$) y `FLURBIPROFEN` ($\Delta = +1,47$).
-* **Dinámica Molecular (`notebooks/13_colab_openmm_md_FABP5.ipynb`):** En `1,0 ns` (`310 K`, `TIP3P`) sin equilibrado restringido previo sobre `FABP5 + HYB_160`, tanto el ligando (`RMSD medio 7,17 Å`, final `10,80 Å`) como el esqueleto proteico derivaron (`~8–12,5 Å`).
+* **Dinámica Molecular (`notebooks/13_colab_openmm_md_FABP5.ipynb`):**
+  * **Protocolo equilibrado (`50 ps` restringido `100 K -> 310 K`, paso `2 fs`, `1,0 ns` libre en `TIP3P`, `results/fase8_openmm_md_comparativa.csv`):**
+    * **`HYB_252`** (con anclaje `ARG129`): RMSD medio **`3,78 Å`**, final **`3,79 Å`** (proteína `Cα`: `4,76 Å`) — el más estable y plano de los 3.
+    * **`IMATINIB`**: RMSD medio **`4,24 Å`**, final **`3,55 Å`** (proteína `Cα`: `4,25 Å`).
+    * **`FLUTICASONE PROPIONATE`**: RMSD medio **`4,16 Å`**, final **`5,32 Å`** (proteína `Cα`: `5,85 Å`).
+    * *(Mejora notable frente a `HYB_160` sin equilibrado previo: `7,17 Å` medio / `10,80 Å` final.)*
+
+### 4.6 Replicación *Single-Cell* en Asma Pulmonar (`GSE181710`, `src/fase1_8_validacion_gse181710.py`)
+* **Cohorte:** `27.358` células `CD4+` de lavado broncoalveolar de `25` pacientes (`14.190` Asma Leve `MA` vs. `13.168` Asma Grave `SA`).
+* **`FABP5` en `T_RM` pulmonares:** `TRMDP` (`0,611`) y `TRMSP` (`0,487`) expresan **`FABP5` ~4× más alto** que `TCM` (`0,137`) y `Treg` (`0,135`), mientras **`FABP4` es casi nulo** (`0,009`).
+* **Asma Grave (`SA`) vs. Asma Leve (`MA`):** `FABP5` sube en `ALL_CD4` (`0,418 → 0,533`, `FDR = 3,58e-37`) y en `TRM_ONLY` (`0,510 → 0,603`, `FDR = 3,08e-17`) junto con `ITGAE` (`FDR = 3,39e-14`) y `CPT1A` (`FDR = 0,042`).
 
 ---
 
