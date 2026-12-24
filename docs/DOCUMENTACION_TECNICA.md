@@ -160,3 +160,15 @@ Para investigar *por qué* el sistema inmune interpreta mal señales inofensivas
 Cruce genómico de genes alterados en la misma dirección (`FDR < 0,05`) en piel (`AL_m0` vs `AN_m0`, `|log2FC| >= 1,0`) y epitelio bronquial (`AA` vs `AC` tras `Ag`):
 * **Suben en ambos órganos:** **`SERPINB4`** (`+4,20` piel / `+2,28` pulmón, `FDR=0`), **`SERPINB3`** (`+2,53` / `+0,98`), **`KRT6A`** (`+3,12` / `+0,69`, persiste `+2,00` tras Dupilumab), **`ALOX15`** (`+1,03` / `+1,99`), **`TNC`** (`+1,51` / `+1,33`), **`KRT17`** (`+1,95` / `+0,60`, persiste `+1,23`), **`HAS3`** (`+1,59` / `+0,67`), **`MMP1`** (`+2,53` / `+0,37`, persiste `+1,96`) y **`CH25H`** (`+1,29` / `+0,57`, persiste `+0,83`).
 * **Baja en ambos órganos:** **`MSMB`** (`-1,20` piel, persiste `-0,95` tras Dupilumab / `-0,72` pulmón, `FDR = 1,10e-15`).
+
+
+---
+
+## 7. Fase 10 — Célula Origen del Puente y Directores de Orquesta Compartidos (`src/fase10_reguladores_maestros_y_origen.py`)
+
+* **Célula origen en el bronquio (`GSE193816_AEC`, `results/fase10_celula_origen_puente.csv`):**
+  * Los 4 primeros puestos de `BRIDGE_SCORE` corresponden íntegramente a las **células madre/progenitoras basales**: **`Basal` (`3,122`)**, **`Cycling basal` (`2,953`)**, **`Suprabasal` (`2,776`)** y **`quiesBasal` (`2,087`)** (frente a `-1,472` en `Goblet` o `0,589` en `Ciliated`).
+  * En ellas se concentran `SERPINB3/B4`, `KRT6A/17`, `CH25H`, `TNC`, `MMP1` y `FABP5` (`2,740` en `Cycling basal`), con `MSMB` deprimido (`0,222`).
+* **Reguladores maestros compartidos Piel ↔ Pulmón (`ambos_sig = True`, misma dirección, `results/fase10_reguladores_maestros.csv`):**
+  * **`HIF1A`** (#1 global: piel `+0,344`, residual Dupilumab `+0,285`, pulmón `+0,289`, `FDR = 1,37e-12`, $\rho_{\text{puente}} = +0,242$).
+  * **`STAT3`** (`+0,400` piel / `+0,263` pulmón, `FDR = 3,95e-5`), **`JUN`** (`+0,199` / `+0,345`), **`RELB`** (`+0,715` / `+0,075`), **`NFKB1`** (`+0,282` / `+0,142`), **`STAT1`** (`+0,419` / `+0,140`), **`IRF7`** (`+0,819` / `+0,067`) y **`PPARD`** (`+0,530` piel, `+0,269` residual, `+0,052` pulmón — regulador nuclear directo de `FABP5`).
