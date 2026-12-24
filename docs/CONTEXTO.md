@@ -105,3 +105,6 @@ Continuar la conversación desde la carpeta `AsmaHumana` eligiendo la primera l�
   * Piel: `FLG2`, `CLDN1` y `SPINK5` siguen significativamente bajas tras Dupilumab.
   * Pulmón: en reposo (`Bln`), los asmáticos (`AA`) tienen menos freno basal (`PDCD1` y `TGFB1`) que los alérgicos sin asma (`AC`).
   * Puente compartido Piel ↔ Pulmón (`results/fase9_puente_piel_pulmon.csv`): `SERPINB4`, `SERPINB3`, `KRT6A`, `ALOX15`, `TNC`, `KRT17`, `HAS3`, `MMP1`, `CH25H` (suben en ambos) y `MSMB` (baja en ambos).
+* **Fases 11 y 11B completadas (24/12/2026) — Factores locales (mismo ADN) en Piel y Pulmón:**
+  * En `AL` vs `AN` (`GSE157194`): `CLEC7A` (hongos), `KRT6C/16` (roce), `CXCL9` (homing) y caída de `ADRB2` (`-0,526` residual tras Dupilumab).
+  * En pulmón (`GSE193816`): se replican `CCR4`, `SELPLG`, `OSMR`, `LCN2`, `TLR2`, `KRT6A/16/17` y la caída de `ADRB2` en linfocitos T (`FDR = 3,96e-21`).

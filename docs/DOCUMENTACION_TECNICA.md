@@ -172,3 +172,19 @@ Cruce genómico de genes alterados en la misma dirección (`FDR < 0,05`) en piel
 * **Reguladores maestros compartidos Piel ↔ Pulmón (`ambos_sig = True`, misma dirección, `results/fase10_reguladores_maestros.csv`):**
   * **`HIF1A`** (#1 global: piel `+0,344`, residual Dupilumab `+0,285`, pulmón `+0,289`, `FDR = 1,37e-12`, $\rho_{\text{puente}} = +0,242$).
   * **`STAT3`** (`+0,400` piel / `+0,263` pulmón, `FDR = 3,95e-5`), **`JUN`** (`+0,199` / `+0,345`), **`RELB`** (`+0,715` / `+0,075`), **`NFKB1`** (`+0,282` / `+0,142`), **`STAT1`** (`+0,419` / `+0,140`), **`IRF7`** (`+0,819` / `+0,067`) y **`PPARD`** (`+0,530` piel, `+0,269` residual, `+0,052` pulmón — regulador nuclear directo de `FABP5`).
+
+
+---
+
+## 8. Fases 11 y 11B — Factores Locales con el Mismo ADN (`AL` vs `AN`) y su Réplica en Pulmón (`src/fase11_factores_locales_AL_vs_AN.py`, `src/fase11b_factores_locales_pulmon.py`)
+
+Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir el 100 % del ADN con la piel sana (`AN_m0`), se evaluaron los factores locales entre `AL_m0` y `AN_m0` (`GSE157194`) y se contrastaron en pulmón asmático (`GSE193816`):
+
+* **Piel (`AL_m0` vs. `AN_m0`, `results/fase11_factores_locales_AL_vs_AN.csv`):**
+  * **Microbioma y sensores fúngicos/bacterianos:** **`CLEC7A`** (Dectin-1: `+1,254`, residual Dupilumab **`+0,651`, `FDR = 0,049`**), `PI3` (`+3,177`), `DEFB4A` (`+2,403`), `LCN2` (`+1,190`), `TLR2` (`+0,639`), `NOD2` (`+0,487`).
+  * **Estrés mecánico/fricción no resuelto por Dupilumab:** `KRT6C` (`+4,979 → +3,831`, `FDR = 0,006`), `KRT16` (`+3,637 → +2,383`), `KRT6A` (`+3,118 → +2,004`), `KRT6B` (`+2,112 → +1,694`).
+  * **Código postal `T_RM`:** `CXCL9` (`+1,194 → +1,057`, `FDR = 0,036`), `CXCL10` (`+1,184`), `SELPLG` (`+0,899`), `CCR4` (`+1,027`), `CXCR6` (`+0,831`).
+  * **Neuro-inmunología:** `NTRK1` (`+0,888`), `OSMR` (`+0,698`) y caída persistente de **`ADRB2`** (`-0,657`, residual Dupilumab **`-0,526`, `FDR = 0,002`**).
+* **Pulmón asmático (`AA` vs. `AC`, `results/fase11b_factores_locales_pulmon.csv`):**
+  * **Réplicas compartidas:** **`CCR4`** (`3,7 % → 19,3 %` en `T_cells Ag`, `FDR = 0`), **`SELPLG`** (`16,1 % → 26,7 %`, `FDR = 1,12e-15`), **`OSMR`** (`15,7 % → 38,0 %` en epitelio `Ag`, `FDR = 0`), **`LCN2`** (`71,4 % → 82,1 %`), **`TLR2`** (`FDR = 5,4e-6`), **`KRT6A/16/17`**, caída de **`SLPI`** en basal (`-0,427`, `FDR = 1,26e-43`) y caída de **`ADRB2`** en linfocitos T (`6,6 % → 2,0 %` en `Ag`, `FDR = 3,96e-21`).
+  * **Diferencia clave:** `CLEC7A` no se replica en epitelio bronquial (expresión restringida a compartimento mieloide/piel).
