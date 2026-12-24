@@ -244,3 +244,16 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
   * Por el contrario, `ADRB2+` identifica linfocitos citotóxicos residentes (`CD8A`, `GZMA`, `GZMB`, `PRF1`, `NKG7`, `CCL4`, `CCL5`), indicando que la caída de `ADRB2` (`6,6 % → 2,0 %`) refleja el desplazamiento de `CD8+` residentes por células `CD4+` de memoria patogénica `IL7R+ OX40(TNFRSF4)+`.
 * **Opción 3 — Células basales bronquiales (`results/fase17_basal_barrera_pulmon.csv`, `fase17_basal_barrera.png`):**
   * En basales (`AA` vs. `AC`, `Ag`), `FLG` es casi nulo en bronquio (`0,0013`), cae el escudo **`SLPI`** (`5,339 → 5,161`, `FDR = 3,52e-4`) y se disparan **`SERPINB4`** (`+2,898`, `FDR = 0`), **`ALOX15`** (`+2,210`, `FDR = 0`), **`SERPINB3`** (`+1,331`), **`KRT6A`** (`+1,266`, `FDR = 0`), **`KRT17`** (`+0,789`), **`STAT3`** (`+0,478`) y **`HIF1A`** (`+0,402`).
+
+
+---
+
+## 12. Fase 18 — Validación del Eje `OX40` (`TNFRSF4`) / `LTB` / `IL7R` / `BACH2` en las 3 Cohortes (`src/fase18_ox40_il7r_bach2_3sitios.py`)
+
+* **1. Piel (`GSE157194`, `results/fase18_piel_ox40_il7r.csv`):**
+  * Se replica el eje completo y **persiste tras 3 meses de Dupilumab**: **`TNFRSF4` (`OX40`)** (`+0,791`, `FDR = 3,20e-8` → residual **`+0,544`, `FDR = 0,032`**), **`TNFSF4` (`OX40L`)** (`+0,270`, `FDR = 1,38e-3`), **`LTB`** (`+1,065` → residual **`+1,055`, `FDR = 0,010`**), **`CCR7`** (`+1,459` → residual **`+0,994`, `FDR = 0,022`**), **`IL7R`** (`+1,218`), mientras **`BACH2`** (`-0,467`) y **`ADRB2`** (`-0,657` → `-0,526`) permanecen reprimidos.
+* **2. Pulmón alérgico/asma tras alérgeno (`GSE193816`, `results/fase18_pulmon_gse193816_ox40.csv`):**
+  * Explosión tras `Ag` en `AA` vs. `AC`: **`TNFRSF4` (`OX40`)** (`8,3 % → 35,1 %`, `+1,094`, `FDR = 0`), **`LTB`** (`37,3 % → 74,9 %`, `+2,028`, `FDR = 0`), **`CCR7`** (`6,5 % → 31,3 %`, `+0,856`, `FDR = 0`), **`IL7R`** (`51,4 % → 66,5 %`, `FDR = 1,86e-18`), **`IL4R`** (`9,8 % → 34,0 %`), mientras **`ADRB2`** cae (`6,6 % → 2,0 %`).
+* **3. Asma grave en reposo (`GSE181710`, `CD4+` `SA` vs. `MA`, `results/fase18_asma_grave_gse181710_ox40.csv`):**
+  * Sin estímulo agudo, **`OX40`**, **`LTB`** e **`IL7R`** no están elevados en reposo (`OX40` `21,1 % → 16,8 %`), pero **`BACH2`** (`4,9 % → 3,6 %`, `FDR = 9,37e-7`), **`CTLA4`** (`36,4 % → 26,6 %`, `FDR = 0`), **`FOXP3`** (`6,5 % → 5,2 %`) y **`PDCD1`** (`14,8 % → 12,4 %`) están reprimidos mientras **`FABP5`** sube (`32,2 % → 38,0 %`, `+0,115`, `FDR = 1,64e-37`).
+  * **Modelo unificado (`results/fase18_ox40_il7r_3_sitios.png`):** en reposo grave domina la **pérdida de frenos (`BACH2`/`CTLA4`) + supervivencia lipídica (`FABP5`)**; al activarse el brote (piel o pulmón con alérgeno) se dispara el circuito **`OX40` + `LTB` + `IL7R` + `CCR7`**, resistente a Dupilumab.
