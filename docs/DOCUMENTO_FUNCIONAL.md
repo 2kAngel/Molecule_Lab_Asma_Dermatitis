@@ -24,6 +24,7 @@ Imagina tu piel y tus bronquios como un **edificio** en el que se han metido uno
 En lugar de adivinar, analizamos datos públicos reales de pacientes humanos:
 * **Biopsias de piel** de personas tratadas 3 meses con dupilumab (`GSE157194`, 166 muestras).
 * **Casi 40.000 células individuales de pulmón** de personas con asma frente a personas sin asma (`GSE193816`).
+* **Más de 27.000 linfocitos T de lavado broncoalveolar** comparando asma leve frente a asma grave (`GSE181710`): **`FABP5`** está ~4× más activo en los okupas residentes del pulmón (`T_RM`) que en la sangre circulante, y **aumenta significativamente en asma grave** (`FDR = 3,08e-17`), mientras su proteína prima `FABP4` es prácticamente nula (`0,009`).
 
 ### ¿Qué vimos?
 * Dupilumab apaga la alarma rápida (`CCL17`), pero deja **178 genes** encendidos en el tejido ("cicatriz molecular").
@@ -51,6 +52,10 @@ Así que generamos **500 moléculas híbridas** combinando las mejores piezas de
 * Destacan **`HYB_453`** (ocupa el **85,7 %** del túnel con muy buenas propiedades químicas) y **`HYB_252`** (engancha directamente en el diente **`ARG129`**).
 * Al pasar todas las moléculas por una **segunda opinión con Inteligencia Artificial 3D (`Gnina`)**, cuatro de nuestros híbridos (`HYB_160`, `HYB_458`, `HYB_252`, `HYB_348`) sacaron hasta **4 veces más puntuación de encaje real** que la llave de laboratorio (`(S)-SBFI-26`), destacando **`HYB_160`** (`0,615`) y **`HYB_458`** (`0,513`), junto a fármacos ya aprobados como **`Flurbiprofeno`** (`0,702`) y **`Fluticasona`**.
 
+### C. Prueba de selectividad (`FABP5` vs. `FABP4`), cribado FDA completo y movimiento en agua real (`OpenMM`)
+* **Cribado completo (1.107 fármacos FDA sin filtros previos) + selectividad:** Al quitar filtros de tamaño, aparecieron otros candidatos ya aprobados que prefieren **`FABP5` sobre `FABP4`** (evitando efectos en tejido graso): los corticoides **`Fluocinonide`**, **`Triamcinolone Acetonide`** y **`Fluticasona`**, además del fármaco **`Imatinib`** (estudiado en asma grave, con una selectividad récord $\Delta = -4,0\text{ kcal/mol}$).
+* **Simulación en movimiento con agua a 37 °C (`OpenMM`, 1 ns):** Al poner las moléculas en movimiento real en lugar de una foto fija, **`HYB_252`** (que engancha el diente `ARG129`) e **`Imatinib`** fueron los que se mantuvieron más estables dentro del túnel (`RMSD` medio `3,78 Å` y `4,24 Å`).
+
 ---
 
 ## 4. Qué significa esto en la práctica (y qué NO significa)
@@ -63,4 +68,4 @@ Así que generamos **500 moléculas híbridas** combinando las mejores piezas de
 ## 5. Cómo explorar el proyecto de forma visual
 * **Panel interactivo completo:** [asmahumana_panel_1_2.html](file:///C:/Users/legna/.gemini/antigravity/brain/fc1222b1-5379-40d3-a234-506002171536/asmahumana_panel_1_2.html)
 * **Visor 3D en JupyterLab:** [11_visor_3D_FABP5_py3Dmol.ipynb](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/notebooks/11_visor_3D_FABP5_py3Dmol.ipynb)
-* **Resumen de contexto clínico:** [CONTEXTO.md](file:///e:/Users/legna/OPENCODE/Asma/AsmaHumana/CONTEXTO.md)
+* **Resumen de contexto clínico:** [CONTEXTO.md](CONTEXTO.md)
