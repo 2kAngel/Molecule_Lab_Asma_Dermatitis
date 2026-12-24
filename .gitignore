@@ -9,6 +9,7 @@ Untitled.ipynb
 bin/
 data/asthma/*.h5ad
 data/asthma/*.h5ad.gz
+data/asthma/GSE181710/
 data/*.gz
 data/docking/
 data/docking_fda/
