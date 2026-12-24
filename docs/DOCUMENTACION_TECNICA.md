@@ -104,10 +104,24 @@ Se re-evaluaron las **65 poses** (Top 50 FDA + 8 corticoides + Top 5 híbridos) 
   * **`HYB_252`**: **`CNNscore = 0,478`** (#14 global) | **`HYB_348`**: **`0,476`** (#15 global) | **`HYB_453`** (`AcylSulf`): `0,254`.
 * **Corticoides:** `FLUTICASONE PROPIONATE` (`CNNscore = 0,344`, **`CNNaffinity = 7,273`**) y `DEXAMETHASONE` (`0,224`, `6,867`) superan en geometría CNN a `MOMETASONE FUROATE` (`0,090`, `6,127`), filtrando el sesgo puramente hidrofóbico de Vina.
 
+### 4.4 Cribado FDA Completo sin filtro `QED` (`src/fase4b_cribado_fda_completo.py`, `1.107 / 1.110` OK)
+* Se evaluaron `1.107` fármacos FDA (`120–800 Da`, excluyendo sales y 3 moléculas con átomos `Se`/`B`: `SELENOMETHIONINE`, `BORTEZOMIB`, `TAVABOROLE`).
+* **Top 20 re-evaluado en `Gnina v1.3` (`results/fase7b_gnina_pasob_top20.csv`):**
+  * **`FLUOCINONIDE`** (`Vina = -9,424`, `QED = 0,603`, **`CNNscore = 0,196`**, `CNNaffinity = 6,868`).
+  * **`IMATINIB`** (`Vina = -9,305`, `CNNscore = 0,154`, `CNNaffinity = 6,711`).
+  * **`TRIAMCINOLONE ACETONIDE`** (`Vina = -9,086`, `QED = 0,694`, `CNNscore = 0,136`, `CNNaffinity = 6,101`).
+  * **`TADALAFIL`** (`Vina = -9,628`, `QED = 0,693`, `CNNscore = 0,115`) y **`LOMITAPIDE`** (`Vina = -10,460`, `CNNscore = 0,112`, `CNNaffinity = 7,275`).
+
+### 4.5 Selectividad Cruzada `FABP5 (5UR9)` vs. `FABP4 (2NNQ)` y Dinámica Molecular `OpenMM`
+* **Selectividad (`src/fase7_selectividad_fabp4.py`, `src/fase7b_selectividad_top20_fda.py`):**
+  * **Selectivos por `FABP5` ($\Delta = \text{FABP5} - \text{FABP4} < 0$):** **`IMATINIB`** ($\Delta = -4,004$), **`LOMITAPIDE`** ($\Delta = -1,817$), **`FLUOCINONIDE`** ($\Delta = -1,765$), **`TRIAMCINOLONE ACETONIDE`** ($\Delta = -1,661$), **`FLUTICASONE PROPIONATE`** ($\Delta = -0,878$) y **`MOMETASONE FUROATE`** ($\Delta = -0,386$).
+  * **Inhibidores duales (`FABP4 >= FABP5`):** los 5 híbridos *de novo* (`HYB_160..348`, $\Delta = +1,04$ a $+1,34$), `(S)-SBFI-26` ($\Delta = +0,97$), `TADALAFIL` ($\Delta = +0,68$) y `FLURBIPROFEN` ($\Delta = +1,47$).
+* **Dinámica Molecular (`notebooks/13_colab_openmm_md_FABP5.ipynb`):** En `1,0 ns` (`310 K`, `TIP3P`) sin equilibrado restringido previo sobre `FABP5 + HYB_160`, tanto el ligando (`RMSD medio 7,17 Å`, final `10,80 Å`) como el esqueleto proteico derivaron (`~8–12,5 Å`).
+
 ---
 
 ## 5. Limitaciones y Siguientes Pasos para Validación Experimental
-1. **Naturaleza *in silico*:** Las energías de Vina y puntuaciones CNN de `Gnina` son filtros computacionales, no equivalen a $IC_{50}$ ni $K_d$ experimentales; el siguiente nivel computacional sería dinámica molecular (MD).
-2. **Selectividad `FABP5` vs `FABP4`:** Es imprescindible realizar *docking* cruzado frente a `FABP4` (tejido adiposo/macrófagos) antes de avanzar candidatos *de novo*.
-3. **ADMET y síntesis:** Evaluar solubilidad, estabilidad microsomal y accesibilidad sintética (*SA Score*) para los derivados `Indol-CONHTet` / `Indol-AcylSulf`.
-4. **Ensayo bioquímico mínimo viable:** Desplazamiento de sonda fluorescente (ANS o NBD-estearato) sobre `FABP5` humana recombinante para `Mometasona`, `Paroxetina`, `Tofacitinib` y `HYB_453`/`HYB_252`.
+1. **Naturaleza *in silico*:** Las energías de Vina y puntuaciones CNN de `Gnina` son filtros computacionales, no equivalen a $IC_{50}$ ni $K_d$ experimentales; las simulaciones MD futuras requieren protocolo con equilibrado NVT/NPT restringido.
+2. **Selectividad `FABP5` vs `FABP4`:** Ya ejecutada en *docking* cruzado; confirma que los corticoides esteroideos y `Imatinib` prefieren `FABP5`, mientras los híbridos `Indol-CONHTet` requieren optimización estérica si se busca selectividad sistémica frente a `FABP4`.
+3. **ADMET y síntesis:** Evaluar solubilidad, estabilidad microsomal y accesibilidad sintética (*SA Score*) para los derivados `Indol-CONHTet`.
+4. **Ensayo bioquímico mínimo viable:** Desplazamiento de sonda fluorescente (ANS o NBD-estearato) sobre `FABP5` humana recombinante para **`Fluticasona`**, **`Fluocinonide`**, **`Triamcinolone`**, **`Imatinib`** y **`HYB_160`/`HYB_252`**.
