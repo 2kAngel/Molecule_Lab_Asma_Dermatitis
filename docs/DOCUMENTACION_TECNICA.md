@@ -278,3 +278,7 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **Estabilidad Vina `exhaustiveness=16` (`5` semillas, `results/fase20_multiseed_exh16_resumen.csv`):**
   * **`NL_1675`:** `FABP5 -9,278 ± 0,015`, `PPARD -9,535 ± 0,008`, `ALOX15 -9,592 ± 0,024` (media `-9,468`) frente a **`ABL1 -7,835 ± 0,014 kcal/mol`** (brecha `-1,633 kcal/mol`).
   * **`NL_0669`:** `FABP5 -9,622 ± 0,014`, `PPARD -9,593 ± 0,021`, `ALOX15 -8,965 ± 0,017` (media `-9,393`) frente a **`ABL1 -7,914 ± 0,014 kcal/mol`** (brecha `-1,479 kcal/mol`).
+
+### 13.3 Fase 21 — Búsqueda de gemelos comerciales en ChEMBL y PubChem (`src/fase21_gemelos_comerciales.py`)
+* **Resultado (`results/fase21_gemelos_comerciales.csv`):** **`NL_1675`** no presenta análogos cercanos en ChEMBL (`>= 55 %`) ni PubChem (`>= 70 %`). **`NL_0669`** solo obtuvo dos análogos lejanos (`CHEMBL1876657` con `Tanimoto 0,560`, media lipídica `-7,129` vs `ABL1 -6,234`; y `CHEMBL1893886` con `Tanimoto 0,596`), confirmando que ambos líderes ocupan **espacio químico inédito**.
+* **Síntesis para transferencia:** ver [PITCH_INVESTIGADORES.md](PITCH_INVESTIGADORES.md).

@@ -11,8 +11,9 @@ Rotación 3D de las poses de **AutoDock Vina 1.2.7** para nuestro híbrido líde
 ![FABP5 3D Showcase](docs/media/fabp5_3d_showcase.png)
 
 ## Documentación principal
+* **[Pitch para Investigadores](docs/PITCH_INVESTIGADORES.md):** Comparativa frente al estado del arte médico/científico, candidatos listos para *wet lab* y protocolo mínimo experimental.
 * **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para pacientes, clínicos y cualquier lector sin perfil técnico.
-* **[Documento Técnico](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (Fases 1–20: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal, factores locales, 2.000 llaves anti-`ABL1`, GWAS/ChEMBL, eje `BACH2/IL7R/OX40/ADRB2` y validación ADMET/multi-semilla).
+* **[Documento Técnico](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (Fases 1–21: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal, factores locales, 2.000 llaves anti-`ABL1`, GWAS/ChEMBL, eje `BACH2/IL7R/OX40/ADRB2`, validación ADMET y búsqueda de gemelos).
 * **[Dossier Clínico Personal](docs/DOSSIER_CLINICO_PERSONAL.md):** Resumen estructurado de evolución clínica, medicación y patrón de síntomas para consulta médica.
 * **[Contexto Clínico e Hipótesis](docs/CONTEXTO.md):** Antecedentes clínicos y registro cronológico.
 * **[Informe Ejecutivo](docs/INFORME_FINAL_PROYECTO.md)** y **[Hallazgos Cicatriz Molecular](docs/RESULTADOS_HALLAZGOS.md)**.
