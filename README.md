@@ -38,6 +38,21 @@ Proyecto reproducible en Python (**Fases 1–22**) para investigar por qué el b
 
 ---
 
+## Fuentes de Datos y Bases Públicas
+Todos los análisis parten de datos biomédicos y estructurales públicos reproducibles:
+* **Transcriptómica humana (NCBI GEO):**
+  * [`GSE157194`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE157194): Biopsias de piel humana en dermatitis atópica (lesional `AL`, no lesional `AN` y seguimiento longitudinal a 3 meses bajo dupilumab, `n=166` muestras).
+  * [`GSE193816`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE193816): *Single-cell RNA-seq* de vía aérea humana (`T_cells` y epitelio bronquial `AEC`) en pacientes alérgicos con asma (`AA`) y sin asma (`AC`) en reposo (`Bln`) y tras alérgeno (`Ag`).
+  * [`GSE181710`](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE181710): *Single-cell RNA-seq* de linfocitos `CD4+` pulmonares en reposo comparando asma moderada (`MA`) frente a asma grave (`SA`).
+* **Estructuras cristalográficas 3D (RCSB PDB):**
+  * `FABP5` ([`5UR9`](https://www.rcsb.org/structure/5UR9)), `FABP4` ([`4LKP`](https://www.rcsb.org/structure/4LKP)), `PPARD` ([`3TKM`](https://www.rcsb.org/structure/3TKM)), `ALOX15` ([`4NRE`](https://www.rcsb.org/structure/4NRE)), `ABL1` ([`2HYY`](https://www.rcsb.org/structure/2HYY)), `STAT6` ([`4Y5W`](https://www.rcsb.org/structure/4Y5W)) y `JAK1` ([`3EYG`](https://www.rcsb.org/structure/3EYG)).
+* **Genética, fármacos y química médica:**
+  * **OpenTargets Platform** (asociaciones genéticas GWAS `MONDO_0004979` asma y `MONDO_0004980` dermatitis atópica).
+  * **ChEMBL** (catálogo de fármacos aprobados/ensayos clínicos y búsqueda de similitud 2D).
+  * **PubChem** (búsqueda de análogos estructurales públicos).
+
+---
+
 ## Estructura del proyecto
 * `docs/`: Documentación técnica, funcional, *pitch* para investigadores y visor 3D interactivo.
 * `src/`: Scripts reproducibles de **Fases 1 a 22** (`fase1_bioinformatica.py` → `fase22_visor_3d_nl1675_abl1.py`).
