@@ -1,29 +1,49 @@
 # AsmaHumana — Investigación Computacional Multi-Ómica y *Drug Repurposing*
 
-Proyecto reproducible en Python para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación T2 aguda pero no elimina la memoria patogénica (`T_RM`), identificar dianas persistentes (**`FABP5`**) en biopsias de piel y células individuales de asma humana, y priorizar inhibidores mediante cribado virtual 3D (*drug repurposing* FDA + diseño *de novo*).
+Proyecto reproducible en Python (**Fases 1–22**) para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación Th2 aguda pero no elimina la memoria patogénica (`T_RM`), mapear el eje genético y celular compartido entre **dermatitis atópica** y **asma** (piel ↔ pulmón), y diseñar/priorizar inhibidores selectivos sin toxicidad *off-target* sobre `ABL1`.
 
-## Demo 3D en `FABP5 (5UR9)`
-Rotación 3D de las poses de **AutoDock Vina 1.2.7** para nuestro híbrido líder **`HYB_458`** (`-8,735 kcal/mol`), **`Mometasone Furoate`** (`-8,898 kcal/mol`, FDA #1) y **`HYB_252`** (`-8,368 kcal/mol`, anclaje polar en **`ARG129`**):
+---
+
+## Hallazgos Clave (Resumen Rápido)
+
+1. **Supervivencia metabólica (`FABP5`):** En biopsias de piel (`GSE157194`, `n=166`), `FABP5` persiste elevado tras 3 meses de dupilumab (`+1,71 log2FC`, `FDR = 1,3e-4`), está ~4× más alto en `T_RM` pulmonares (`GSE193816`, `TRMDP 0,611` vs `TCM 0,137`) y sube en asma grave en reposo (`GSE181710`, `32,2 % → 38,0 %`, `FDR = 1,64e-37`).
+2. **Raíz compartida en dos turnos (`FLG` + `BACH2/IL7R/OX40/ADRB2`):**
+   * *Genética (OpenTargets):* `FLG` (`0,932`), `IL13` (`0,893`), `IL7R`, `BACH2` e `IL2RA` lideran el plano genético compartido asma + dermatitis.
+   * *En reposo grave (`GSE181710`):* caen **`BACH2`** (`4,9 % → 3,6 %`) y los frenos **`CTLA4`** (`36,4 % → 26,6 %`) / `FOXP3` / `PDCD1`.
+   * *En brote activo (`GSE157194` + `GSE193816 Ag`):* se dispara **`OX40` (`TNFRSF4`)** (`8,3 % → 35,1 %` en pulmón; `+0,544` residual tras dupilumab en piel) + **`LTB`** (`+1,055` residual) + **`IL7R`**, desplazando a los linfocitos `CD8+ ADRB2+` (`6,6 % → 2,0 %`).
+   * *Origen basal:* el puente epitelial (`SERPINB3/B4`, `KRT6A/17`, `ALOX15`, pérdida de `SLPI`/`MSMB`) nace en células madre **`Basal / Cycling basal`**.
+3. **Reposicionamiento + Diseño *de novo* sin `ABL1` (Fases 2–22):**
+   * *Catálogo FDA / ChEMBL:* `Mometasona` (`FABP5 -8,90`), `Tadalafil` (`-9,06`), `Mizolastina` (`-8,93`) y `Triamcinolona` (`-8,40`) destacan sobre la triple diana lipídica (`FABP5 + PPARD + ALOX15`); mientras `OX40`/`OX40L` cuentan con anticuerpos en Fase 3 (`Rocatinlimab`, `Amlitelimab`), **`FABP5`, `IL7R` y `ALOX15` carecen de fármaco aprobado directo**.
+   * *2.000 llaves no lineales anti-`ABL1`:* **`NL_1675`** (`QED = 0,736`) y **`NL_0669`** (`QED = 0,806`) mantienen `-9,47` y `-9,39 kcal/mol` en las 3 dianas lipídicas (`exhaustiveness=16`, 5 semillas) soltando `ABL1` (`-7,84` y `-7,91 kcal/mol`), con `0` alertas PAINS/Brenk y `0` violaciones de Lipinski.
+
+---
+
+## Demo 3D en `FABP5 (5UR9)` y Visor Interactivo
+
+* **Visor 3D interactivo (HTML + `3Dmol.js`):** [docs/visor_3d_NL1675_vs_ABL1.html](docs/visor_3d_NL1675_vs_ABL1.html) (`NL_1675` y `NL_0669` en `FABP5` frente a `ABL1`).
+* Rotación 3D de las poses de **AutoDock Vina 1.2.7** para **`HYB_458`** (`-8,735 kcal/mol`), **`Mometasone Furoate`** (`-8,898 kcal/mol`) y **`HYB_252`** (`-8,368 kcal/mol`, anclaje polar en **`ARG129`**):
 
 ![FABP5 3D Demo](docs/media/fabp5_3d_demo.gif)
 
 ### Comparativa estática 2×2 (Corticoides, Híbridos *de novo* y Control)
 ![FABP5 3D Showcase](docs/media/fabp5_3d_showcase.png)
 
+---
+
 ## Documentación principal
 * **[Pitch para Investigadores](docs/PITCH_INVESTIGADORES.md):** Comparativa frente al estado del arte médico/científico, candidatos listos para *wet lab* y protocolo mínimo experimental.
-* **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para pacientes, clínicos y cualquier lector sin perfil técnico.
-* **[Documento Técnico](docs/DOCUMENTACION_TECNICA.md):** Referencia completa para investigadores (Fases 1–21: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal, factores locales, 2.000 llaves anti-`ABL1`, GWAS/ChEMBL, eje `BACH2/IL7R/OX40/ADRB2`, validación ADMET y búsqueda de gemelos).
-* **[Dossier Clínico Personal](docs/DOSSIER_CLINICO_PERSONAL.md):** Resumen estructurado de evolución clínica, medicación y patrón de síntomas para consulta médica.
-* **[Contexto Clínico e Hipótesis](docs/CONTEXTO.md):** Antecedentes clínicos y registro cronológico.
+* **[Documento Técnico](docs/DOCUMENTACION_TECNICA.md):** Referencia completa (Fases 1–21: `GSE157194`, `GSE193816`, `GSE181710`, Vina 1.2.7, `Gnina`, `FABP4`, `OpenMM` MD, célula origen basal, factores locales, 2.000 llaves anti-`ABL1`, GWAS/ChEMBL, eje `BACH2/IL7R/OX40/ADRB2` y validación ADMET).
+* **[Documento Funcional](docs/DOCUMENTO_FUNCIONAL.md):** Explicación clara y visual (con metáforas) para lectores sin perfil bioinformático.
 * **[Informe Ejecutivo](docs/INFORME_FINAL_PROYECTO.md)** y **[Hallazgos Cicatriz Molecular](docs/RESULTADOS_HALLAZGOS.md)**.
 
+---
+
 ## Estructura del proyecto
-* `docs/`: Documentación técnica, funcional y contexto clínico.
-* `src/`: Scripts reproducibles de Fases 1 a 6 (`fase1_bioinformatica.py` → `fase6_hibridacion_fabp5.py`).
-* `notebooks/`: Notebooks `00` a `12` (incluyendo visor 3D `py3Dmol` y re-puntuación `Gnina` en Colab).
+* `docs/`: Documentación técnica, funcional, *pitch* para investigadores y visor 3D interactivo.
+* `src/`: Scripts reproducibles de **Fases 1 a 22** (`fase1_bioinformatica.py` → `fase22_visor_3d_nl1675_abl1.py`).
+* `notebooks/`: Notebooks `00` a `12` (visor 3D `py3Dmol` y re-puntuación `Gnina` en Colab).
 * `results/`: Tablas CSV y figuras PNG generadas en todas las fases.
-* `data/pdb/`: Estructuras cristalográficas (`5UR9`, `4LKP`, `4Y5W`, `3EYG`).
+* `data/pdb/`: Estructuras cristalográficas (`5UR9`, `3TKM`, `4NRE`, `2HYY`, `4LKP`, `4Y5W`, `3EYG`).
 * `tests/`: Suite de tests unitarios (`unittest`).
 
 ## Cómo ejecutar

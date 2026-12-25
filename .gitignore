@@ -21,3 +21,6 @@ data/docking_fda_all/
 data/docking_multidiana/
 data/docking_imatinib_clean/
 data/docking_2000_clean/
+
+# Documentación personal privada (mantener solo en local)
+docs/DOSSIER_CLINICO_PERSONAL.md
