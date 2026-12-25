@@ -35,7 +35,7 @@ La búsqueda de similitud 2D (Fase 21) confirmó que **`NL_1675`** no tiene aná
 ---
 
 ## 3. Protocolo mínimo sugerido para laboratorio (3 pasos decisivos)
-1. **Ensayo bioquímico en placa (sin células):** medir desplazamiento fluorescente / `TR-FRET` o `ITC` sobre **`FABP5`** y actividad enzimática sobre **`ALOX15`** para `Mometasona`, `Tadalafil`, `Mizolastina` y síntesis piloto de `NL_1675` / `NL_0669`, junto con un ensayo de inhibición de quinasa **`ABL1`** para confirmar la pérdida de actividad *off-target*.
+1. **Ensayo bioquímico en placa (sin células):** medir desplazamiento fluorescente / `TR-FRET` o `ITC` sobre **`FABP5`** y actividad enzimática sobre **`ALOX15`** para `Mometasona`, `Tadalafil`, `Mizolastina` y síntesis piloto de `NL_1675` / `NL_0669`, junto con un **panel de quinasas** (`ABL1`, `CSF1R`, `LCK`, `BTK`, `JAK1`) — ya que en conformación abierta `DFG-in` de AlphaFold DB (Fase 23) `NL_1675` mejora frente a `Imatinib` en `KIT`/`EGFR`/`SRC`/`JAK1` (`7/10`), pero aún conserva afinidad teórica en `CSF1R`/`LCK`/`BTK`.
 2. **Modelo epitelial-inmune ex vivo (biopsia o co-cultivo `Basal` + `CD4+ T_RM`):** comprobar si el bloqueo de `FABP5`/`ALOX15` reduce la supervivencia de `T_RM` `IL7R+ OX40+` tras retirada de anti-`IL-4Rα`.
 3. **Validación en sangre/biopsia humana:** medir simultáneamente `OX40 (TNFRSF4)`, `LTB`, `IL7R`, `BACH2` y `FABP5` en pacientes con dermatitis atópica + asma comórbida tratados con `dupilumab`.
 

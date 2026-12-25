@@ -282,3 +282,9 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 ### 13.3 Fase 21 — Búsqueda de gemelos comerciales en ChEMBL y PubChem (`src/fase21_gemelos_comerciales.py`)
 * **Resultado (`results/fase21_gemelos_comerciales.csv`):** **`NL_1675`** no presenta análogos cercanos en ChEMBL (`>= 55 %`) ni PubChem (`>= 70 %`). **`NL_0669`** solo obtuvo dos análogos lejanos (`CHEMBL1876657` con `Tanimoto 0,560`, media lipídica `-7,129` vs `ABL1 -6,234`; y `CHEMBL1893886` con `Tanimoto 0,596`), confirmando que ambos líderes ocupan **espacio químico inédito**.
 * **Síntesis para transferencia:** ver [PITCH_INVESTIGADORES.md](PITCH_INVESTIGADORES.md).
+
+### 13.4 Fase 23 — Perfilado *Off-Target* en 10 Quinasas Humanas de AlphaFold DB (`src/fase23_alphafold_kinome_offtarget.py`)
+* **Diseño:** Descarga de 10 dominios catalíticos humanos desde **AlphaFold DB** (`ABL1`, `KIT`, `PDGFRA`, `CSF1R`, `LCK`, `SRC`, `JAK1`, `BTK`, `EGFR`, `MAPK14`), localización automática del bolsillo ATP con **UniProt** y *docking* (`exhaustiveness=4`) de `NL_1675`, `NL_0669` y `Imatinib` (control).
+* **Resultado (`results/fase23_alphafold_kinome_offtarget.csv`, `fase23_alphafold_kinome_offtarget.png`):**
+  * **`NL_1675`** es menos afín que `Imatinib` en `7/10` quinasas en estado `DFG-in` de AlphaFold (destacando `KIT`: `-4,817` vs `-6,429`; `EGFR`: `-7,853` vs `-9,153`; `SRC`: `-8,935` vs `-9,925`; `JAK1`: `-8,680` vs `-9,271`).
+  * **Alerta de diseño:** a diferencia de la conformación cristalina `DFG-out` de `ABL1 (2HYY)` (`-7,835` / `-7,914`), en conformación abierta `DFG-in` tanto `NL_1675` como `NL_0669` aún conservan afinidad moderada-alta por `CSF1R` (`-9,540` / `-9,661`), `LCK` (`-8,966` / `-9,240`) y `BTK` (`-9,116` / `-8,973`), por lo que el protocolo experimental debe incluir un panel amplio de quinasas y no solo `ABL1`.
