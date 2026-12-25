@@ -1,6 +1,6 @@
 # AsmaHumana — Investigación Computacional Multi-Ómica y *Drug Repurposing*
 
-Proyecto reproducible en Python (**Fases 1–23**) para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación Th2 aguda pero no elimina la memoria patogénica (`T_RM`), mapear el eje genético y celular compartido entre **dermatitis atópica** y **asma** (piel ↔ pulmón), y diseñar/priorizar inhibidores selectivos sin toxicidad *off-target* sobre `ABL1` y el kinoma humano.
+Proyecto reproducible en Python (**Fases 1–24**) para investigar por qué el bloqueo de `IL-4Rα` (**dupilumab**) controla la inflamación Th2 aguda pero no elimina la memoria patogénica (`T_RM`), mapear el eje genético y celular compartido entre **dermatitis atópica** y **asma** (piel ↔ pulmón), y diseñar/priorizar inhibidores selectivos sin toxicidad *off-target* sobre `ABL1` y el kinoma humano.
 
 ---
 

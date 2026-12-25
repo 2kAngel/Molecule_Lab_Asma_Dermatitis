@@ -288,3 +288,11 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **Resultado (`results/fase23_alphafold_kinome_offtarget.csv`, `fase23_alphafold_kinome_offtarget.png`):**
   * **`NL_1675`** es menos afín que `Imatinib` en `7/10` quinasas en estado `DFG-in` de AlphaFold (destacando `KIT`: `-4,817` vs `-6,429`; `EGFR`: `-7,853` vs `-9,153`; `SRC`: `-8,935` vs `-9,925`; `JAK1`: `-8,680` vs `-9,271`).
   * **Alerta de diseño:** a diferencia de la conformación cristalina `DFG-out` de `ABL1 (2HYY)` (`-7,835` / `-7,914`), en conformación abierta `DFG-in` tanto `NL_1675` como `NL_0669` aún conservan afinidad moderada-alta por `CSF1R` (`-9,540` / `-9,661`), `LCK` (`-8,966` / `-9,240`) y `BTK` (`-9,116` / `-8,973`), por lo que el protocolo experimental debe incluir un panel amplio de quinasas y no solo `ABL1`.
+
+### 13.5 Fase 24 — Optimización con cabezas ácidas frente al Kinoma AlphaFold (`src/fase24_nl1675_acidos_anti_kinome.py`)
+* **Diseño:** Evaluación de 8 variantes ácidas/bioisósteras de `NL_1675` (`-COOH`, `Gly`, `BetaAla`, `Tetrazol`, `AcSulf`, `Benzoico`, `Isonipec`) más `NL_0034`, `NL_0108` y `NL_1732` frente a las 3 dianas lipídicas, `ABL1_2HYY` y las 6 quinasas AlphaFold más exigentes (`CSF1R`, `LCK`, `BTK`, `ABL1`, `JAK1`, `MAPK14`).
+* **Resultados (`results/fase24_acidos_anti_kinome.csv`, `fase24_acidos_anti_kinome.png`):**
+  * **`NL_0034`** (`0` PAINS/Brenk) alcanza **`-10,133 kcal/mol`** de media lipídica frente a **`-7,323`** en `ABL1_2HYY` (`Δ = -2,810`) y **`-9,232`** de media en 6 quinasas AlphaFold (`Δ = -0,901`).
+  * **`NL_0108`** (`QED = 0,686`, `0` PAINS/Brenk) logra **`-9,151`** de media lipídica frente a **`-7,575`** en `ABL1_2HYY` y **`-8,455`** de media en AlphaFold (`Δ = -0,696`, `BTK = -7,486`).
+  * **`NL1675_BetaAla`** (`QED = 0,737`, `0` PAINS/Brenk) reduce la afinidad media en AlphaFold a **`-8,487`** (vs `-9,166` en `NL_1675_REF`) manteniendo `ABL1_2HYY = -7,986`.
+  * **Nota de método:** AutoDock Vina tiende a subestimar la penalización de desolvatación de grupos `-COO⁻` en cavidades ATP hidrofóbicas, por lo que `NL_0034`, `NL_0108`, `NL1675_BetaAla` y `NL_1675` quedan priorizadas para re-puntuación con red neuronal 3D (`Gnina`).
