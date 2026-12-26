@@ -296,3 +296,10 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
   * **`NL_0108`** (`QED = 0,686`, `0` PAINS/Brenk) logra **`-9,151`** de media lipídica frente a **`-7,575`** en `ABL1_2HYY` y **`-8,455`** de media en AlphaFold (`Δ = -0,696`, `BTK = -7,486`).
   * **`NL1675_BetaAla`** (`QED = 0,737`, `0` PAINS/Brenk) reduce la afinidad media en AlphaFold a **`-8,487`** (vs `-9,166` en `NL_1675_REF`) manteniendo `ABL1_2HYY = -7,986`.
   * **Nota de método:** AutoDock Vina tiende a subestimar la penalización de desolvatación de grupos `-COO⁻` en cavidades ATP hidrofóbicas, por lo que `NL_0034`, `NL_0108`, `NL1675_BetaAla` y `NL_1675` quedan priorizadas para re-puntuación con red neuronal 3D (`Gnina`).
+
+### 13.6 Fase 25A — Re-puntuación con Red Neuronal 3D (`Gnina v1.1`, Colab T4 GPU, `exhaustiveness=4`)
+* **Resultado (`results/fase25a_gnina_colab.csv`, `notebooks/13_colab_gnina_candidatos_finales.ipynb`):**
+  * **Control `Imatinib_CTRL`:** confirma el perfil esperado de quinasa: máximo en `ABL1_2HYY` (`CNNaffinity = 7,694`, `CNNscore = 0,892`) y `AF_CSF1R` (`5,721`, `0,686`), frente a menor puntuación en `FABP5_5UR9` (`6,225`, `CNNscore = 0,377`).
+  * **`NL_1675`:** invierte el perfil por completo: lidera en **`FABP5` (`6,831`)** y **`PPARD` (`6,777`)** (`ALOX15 = 6,527`) mientras cae fuertemente en **`ABL1_2HYY` (`6,007`)** y **`AF_CSF1R` (`4,841`)**.
+  * **`NL1675_BetaAla`:** obtiene el mayor **`CNNscore` en `FABP5` (`0,778`**, `CNNaffinity = 6,733`), `ALOX15 = 6,870`, `PPARD = 6,482` y cae en **`AF_CSF1R` (`4,909`, `CNNscore = 0,421`)** (`ABL1_2HYY = 6,486`).
+  * **`NL_0034`:** destaca en `ALOX15` (`6,969`) y `PPARD` (`6,669`) frente a `ABL1` (`6,154`) y `AF_CSF1R` (`5,280`). En cambio, `NL_0108` conserva afinidad en `AF_CSF1R` (`6,588`), quedando por detrás de `NL_1675` y `NL1675_BetaAla`.

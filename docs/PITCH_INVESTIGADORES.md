@@ -32,6 +32,8 @@ La búsqueda de similitud 2D (Fase 21) confirmó que **`NL_1675`** no tiene aná
 | **`NL_1675`** | `O=C(C1C2CC3CC(C2)CC1(Cc1ccc(C(F)(F)F)cc1)C3)N1CCOCC1` | `0,736` · `0` Lipinski · `0` PAINS/Brenk | `-9,278 ± 0,015` | `-9,535 ± 0,008` | `-9,592 ± 0,024` | **`-7,835 ± 0,014`** | **`-1,633`** |
 | **`NL_0669`** | `O=C(c1cn(C23CC4CC(CC(C4)C2)C3)c2ccccc12)N1CCOCC1` | `0,806` · `0` Lipinski · `0` PAINS/Brenk | `-9,622 ± 0,014` | `-9,593 ± 0,021` | `-8,965 ± 0,017` | **`-7,914 ± 0,014`** | **`-1,479`** |
 
+*(Actualización `Gnina` IA 3D en Colab T4, `exhaustiveness=4`: **`NL_1675`** logra `CNNaffinity 6,831` en `FABP5` y `6,777` en `PPARD` frente a `6,007` en `ABL1` y `4,841` en `AF_CSF1R`; y su derivada ácida **`NL1675_BetaAla`** alcanza el mayor `CNNscore` en `FABP5` (`0,778`, `CNNaffinity 6,733`) y cae en `AF_CSF1R` (`4,909`, `CNNscore 0,421`), invirtiendo claramente el perfil del control `Imatinib` (`ABL1 7,694`, `CNNscore 0,892`; `FABP5 CNNscore 0,377`).)*
+
 ---
 
 ## 3. Protocolo mínimo sugerido para laboratorio (3 pasos decisivos)
