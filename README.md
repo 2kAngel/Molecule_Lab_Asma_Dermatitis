@@ -14,7 +14,8 @@ Proyecto reproducible en Python (**Fases 1–25**) para investigar por qué el b
    * *Origen basal:* el puente epitelial (`SERPINB3/B4`, `KRT6A/17`, `ALOX15`, pérdida de `SLPI`/`MSMB`) nace en células madre **`Basal / Cycling basal`**.
 3. **Reposicionamiento + Diseño *de novo* sin `ABL1` (Fases 2–22):**
    * *Catálogo FDA / ChEMBL:* `Mometasona` (`FABP5 -8,90`), `Tadalafil` (`-9,06`), `Mizolastina` (`-8,93`) y `Triamcinolona` (`-8,40`) destacan sobre la triple diana lipídica (`FABP5 + PPARD + ALOX15`); mientras `OX40`/`OX40L` cuentan con anticuerpos en Fase 3 (`Rocatinlimab`, `Amlitelimab`), **`FABP5`, `IL7R` y `ALOX15` carecen de fármaco aprobado directo**.
-   * *2.000 llaves no lineales anti-`ABL1`:* **`NL_1675`** (`QED = 0,736`) y **`NL_0669`** (`QED = 0,806`) mantienen `-9,47` y `-9,39 kcal/mol` en las 3 dianas lipídicas (`exhaustiveness=16`, 5 semillas) soltando `ABL1` (`-7,84` y `-7,91 kcal/mol`), con `0` alertas PAINS/Brenk y `0` violaciones de Lipinski.
+   * *2.000 llaves no lineales anti-`ABL1` + `Gnina` + AlphaFold Kinome:* **`NL_1675`**, **`NL1675_BetaAla`** y **`NL_0034`** mantienen afinidad por las 3 dianas lipídicas soltando `ABL1 (2HYY)` y mejorando frente a `Imatinib` en `Gnina` (`FABP5` `CNNscore 0,778` en `NL1675_BetaAla` vs `0,377` en `Imatinib`; `AF_CSF1R` `4,841`/`4,909`), con `0` alertas PAINS/Brenk.
+   * *Simulación celular con `CellGemma` (`google/cellgemma-e4b`, Fase 25B):* sobre células reales de `GSE193816`, `KD_TNFRSF4` (`OX40`) predice `-IL7R` y `-LTB` en linfocitos T, mientras `KD_FABP5`, `Mometasona`, `NL_0034` y `NL_0108` convergen en `-SERPINB4` en células madre basales.
 
 ---
 

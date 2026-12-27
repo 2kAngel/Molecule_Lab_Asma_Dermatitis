@@ -108,3 +108,17 @@ Además de buscar fármacos para frenar `FABP5` (Rama A), abrimos una segunda l�
 * **Fases 19 y 20 — Fármacos reales en ensayos clínicos sobre la raíz y prueba de fuego a `NL_1675`/`NL_0669` (`results/fase19_*.csv`, `fase20_*.csv`):**
   * **Fármacos ya en clínica (ChEMBL):** mientras `FABP5`, `IL7R` y `ALOX15` aún no tienen ningún fármaco aprobado directo, el eje **`OX40` / `OX40L`** ya cuenta con anticuerpos en **Fase 3** (**`Rocatinlimab`** y **`Amlitelimab`**) pensados precisamente para desalojar la memoria inmune que sobrevive a Dupilumab.
   * **Prueba de fuego a nuestras moléculas (`NL_1675` y `NL_0669`):** ambas pasan con **`0` alertas tóxicas (PAINS/Brenk)**, **`0` violaciones de Lipinski** y mantienen exactamente su ventaja frente a `ABL1` al repetir 5 veces el docking de alta precisión (`NL_1675`: `-9,47` lipídico vs `-7,84` en `ABL1`; `NL_0669`: `-9,39` vs `-7,91`). Además, al buscar "gemelos" en **ChEMBL y PubChem** (Fase 21), comprobamos que son **diseños químicos nuevos** sin copia comercial cercana (resumen para laboratorio en [PITCH_INVESTIGADORES.md](PITCH_INVESTIGADORES.md)).
+* **Fases 23 a 25B — Control de seguridad en el kinoma humano (AlphaFold DB), `Gnina` y `CellGemma` (`results/fase23_*.csv`, `fase24_*.csv`, `fase25a_*.csv`, `fase25b_*.csv`):**
+  * **Filtro de AlphaFold Kinome (Fase 23–24):** al probar `NL_1675` frente a 10 quinasas humanas en conformación abierta (`DFG-in`), vimos que su morfolina neutra aún tocaba `CSF1R`/`LCK`/`BTK`; al cambiarla por cabezas ácidas, **`NL_0034`**, **`NL_0108`** y **`NL1675_BetaAla`** mejoraron la selectividad frente al kinoma.
+  * **Red neuronal 3D `Gnina` (Fase 25A):** invirtió por completo el perfil frente al control `Imatinib`: **`NL1675_BetaAla`** obtuvo el mayor `CNNscore` en `FABP5` (`0,778`) y el menor en `AF_CSF1R` (`0,421`), mientras **`NL_1675`** lideró la afinidad en `FABP5` (`6,831`) y `PPARD` (`6,777`) cayendo en `ABL1` (`6,007`) y `AF_CSF1R` (`4,841`).
+  * **Simulación celular `CellGemma` (`google/cellgemma-e4b`, Fase 25B):** sobre células reales de asma humana, apagar **`OX40` (`TNFRSF4`)** redujo a la vez **`IL7R` y `LTB`** en linfocitos T; y en células basales bronquiales, apagar **`FABP5`**, **`Mometasona`**, **`NL_0034`** y **`NL_0108`** convergieron exactamente en bajar **`SERPINB4`** (`-SERPINB4`), el gen #1 del puente Piel ↔ Pulmón.
+
+---
+
+## 7. Metáfora Unificada de la "Estufa de Carbón" (para divulgación)
+1. **Ventanas mal selladas (`FLG`):** dejan entrar polvo y alérgenos todo el día.
+2. **Estufa de carbón encendida (`T_RM`):** brasas crónicas que mantienen la inflamación dentro de piel y bronquios.
+3. **Dupilumab (`IL-4Rα`):** abre la ventana y apaga el ventilador; refresca rápido, pero las brasas siguen rojas por dentro y al cerrarlo vuelve el calor.
+4. **Saco de carbón (`FABP5`):** el combustible graso que mantiene encendida la estufa años.
+5. **Fuelle (`OX40` + `IL7R`):** aviva las brasas en cuanto entra un alérgeno.
+6. **Nuestras llaves (`NL_0034`, `NL1675_BetaAla`, `NL_1675`):** cerrar el saco de carbón sin cortar los cables eléctricos normales del edificio (`ABL1` y el resto de quinasas).
