@@ -283,6 +283,9 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
 * **Resultado (`results/fase21_gemelos_comerciales.csv`):** **`NL_1675`** no presenta análogos cercanos en ChEMBL (`>= 55 %`) ni PubChem (`>= 70 %`). **`NL_0669`** solo obtuvo dos análogos lejanos (`CHEMBL1876657` con `Tanimoto 0,560`, media lipídica `-7,129` vs `ABL1 -6,234`; y `CHEMBL1893886` con `Tanimoto 0,596`), confirmando que ambos líderes ocupan **espacio químico inédito**.
 * **Síntesis para transferencia:** ver [PITCH_INVESTIGADORES.md](PITCH_INVESTIGADORES.md).
 
+### 13.4 Fase 22 — Visor 3D Interactivo (`src/fase22_visor_3d_nl1675_abl1.py`)
+* **Salida:** [visor_3d_NL1675_vs_ABL1.html](visor_3d_NL1675_vs_ABL1.html) (HTML autocontenido con `3Dmol.js` mostrando poses reales `exh=8` de `NL_1675` y `NL_0669` en `FABP5 5UR9` frente a `ABL1 2HYY`).
+
 ### 13.4 Fase 23 — Perfilado *Off-Target* en 10 Quinasas Humanas de AlphaFold DB (`src/fase23_alphafold_kinome_offtarget.py`)
 * **Diseño:** Descarga de 10 dominios catalíticos humanos desde **AlphaFold DB** (`ABL1`, `KIT`, `PDGFRA`, `CSF1R`, `LCK`, `SRC`, `JAK1`, `BTK`, `EGFR`, `MAPK14`), localización automática del bolsillo ATP con **UniProt** y *docking* (`exhaustiveness=4`) de `NL_1675`, `NL_0669` y `Imatinib` (control).
 * **Resultado (`results/fase23_alphafold_kinome_offtarget.csv`, `fase23_alphafold_kinome_offtarget.png`):**
