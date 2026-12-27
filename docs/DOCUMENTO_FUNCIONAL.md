@@ -115,10 +115,13 @@ Además de buscar fármacos para frenar `FABP5` (Rama A), abrimos una segunda l�
 
 ---
 
-## 7. Metáfora Unificada de la "Estufa de Carbón" (para divulgación)
-1. **Ventanas mal selladas (`FLG`):** dejan entrar polvo y alérgenos todo el día.
-2. **Estufa de carbón encendida (`T_RM`):** brasas crónicas que mantienen la inflamación dentro de piel y bronquios.
-3. **Dupilumab (`IL-4Rα`):** abre la ventana y apaga el ventilador; refresca rápido, pero las brasas siguen rojas por dentro y al cerrarlo vuelve el calor.
-4. **Saco de carbón (`FABP5`):** el combustible graso que mantiene encendida la estufa años.
-5. **Fuelle (`OX40` + `IL7R`):** aviva las brasas en cuanto entra un alérgeno.
-6. **Nuestras llaves (`NL_0034`, `NL1675_BetaAla`, `NL_1675`):** cerrar el saco de carbón sin cortar los cables eléctricos normales del edificio (`ABL1` y el resto de quinasas).
+## 7. Metáfora Unificada: La Fiesta de los Okupas
+1. **El edificio:** tu piel y tus bronquios.
+2. **La puerta que no cierra bien de fábrica (`FLG` / barrera):** deja colarse polvo, ácaros y polen todo el día.
+3. **Los okupas (`T_RM`):** células inmunes de memoria que se quedan a vivir dentro del edificio.
+4. **La fiesta / el ruido (`IL-4`, `IL-13`, `CCL17`):** el picor en la piel y el ahogo al respirar.
+5. **Dupilumab (`IL-4Rα`):** **apaga la música / desenchufa los altavoces** de la fiesta. Deja de sonar el ruido y tú te encuentras genial, pero **los okupas siguen sentados dentro del piso**; en cuanto dejas el tratamiento, vuelven a darle al *play*.
+6. **Su nevera / despensa (`FABP5`):** lo que les da comida (grasa) para aguantar viviendo dentro años sin salir.
+7. **Su grupo de aviso (`OX40` + `IL7R`):** cuando entra polen por la puerta, llaman a más colegas para montar la fiesta a la vez en piel y pulmón.
+8. **El problema de `Imatinib`:** cierra su despensa a cañonazos, destrozando también la instalación eléctrica del edificio (`ABL1` y quinasas sanas).
+9. **Nuestras moléculas (`NL_0034`, `NL1675_BetaAla`, `NL_1675`):** poner un **candado a medida solo en su nevera/despensa** para dejarlos sin comida sin tocar la luz ni las tuberías del edificio.
