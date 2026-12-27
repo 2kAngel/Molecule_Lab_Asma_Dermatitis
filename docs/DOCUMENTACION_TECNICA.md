@@ -303,3 +303,10 @@ Dado que la dermatitis aparece en zonas anatómicas concretas pese a compartir e
   * **`NL_1675`:** invierte el perfil por completo: lidera en **`FABP5` (`6,831`)** y **`PPARD` (`6,777`)** (`ALOX15 = 6,527`) mientras cae fuertemente en **`ABL1_2HYY` (`6,007`)** y **`AF_CSF1R` (`4,841`)**.
   * **`NL1675_BetaAla`:** obtiene el mayor **`CNNscore` en `FABP5` (`0,778`**, `CNNaffinity = 6,733`), `ALOX15 = 6,870`, `PPARD = 6,482` y cae en **`AF_CSF1R` (`4,909`, `CNNscore = 0,421`)** (`ABL1_2HYY = 6,486`).
   * **`NL_0034`:** destaca en `ALOX15` (`6,969`) y `PPARD` (`6,669`) frente a `ABL1` (`6,154`) y `AF_CSF1R` (`5,280`). En cambio, `NL_0108` conserva afinidad en `AF_CSF1R` (`6,588`), quedando por detrás de `NL_1675` y `NL1675_BetaAla`.
+
+### 13.7 Fase 25B — Simulación Transcripcional Celular con `CellGemma` (`google/cellgemma-e4b`, Colab T4 GPU)
+* **Diseño (`src/fase25_cellgemma_sentences.py`, `notebooks/14_colab_cellgemma_asma.ipynb`, `results/fase25b_cellgemma_colab.csv`):** Inferencia sobre *cell sentences* reales de `GSE193816_Tcell_AA_Ag_1`, `GSE193816_Basal_AA_Ag_1` y `GSE181710_TRM_SA_1`.
+* **Hallazgos convergentes:**
+  * En linfocitos T asmáticos (`GSE193816_Tcell_AA_Ag_1`), **`KD_TNFRSF4` (`OX40`)** predice simultáneamente **`-IL7R`**, **`-TNFRSF4`** y **`-LTB`** (además de `+GZMK` / `+GZMA`), replicando el módulo de memoria observado en la Fase 18.
+  * En células madre basales (`GSE193816_Basal_AA_Ag_1`), **`KD_FABP5`**, **`Mometasona`**, **`NL_0034`** y **`NL_0108`** convergen exactamente en **`-SERPINB4`** (el marcador #1 del puente epitelial basal Piel ↔ Pulmón).
+  * En `T_RM` de asma grave (`GSE181710_TRM_SA_1`), **`Mometasona`** predice **`-IL7R`** y `+NKG7`. Por el contrario, `NL_1675` predijo `-SLPI` en basal y `-ADRB2` en `T_RM`, reforzando a **`NL_0034`** (y a la familia **`NL1675_BetaAla`** pendiente de testar en CellGemma) como prioritarias para el ensayo experimental.
